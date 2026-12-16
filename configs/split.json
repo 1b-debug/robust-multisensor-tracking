@@ -1,0 +1,805 @@
+[
+  {
+    "sequence": "0000",
+    "split": "development",
+    "group": 0,
+    "frames": 154,
+    "nominal_seconds": [
+      0,
+      15.3
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 243,
+        "occluded": 160,
+        "identities": 9
+      },
+      "Pedestrian": {
+        "valid": 22,
+        "occluded": 11,
+        "identities": 2
+      }
+    },
+    "sha256": {
+      "oxts": "a887773dd5c9ac5e70aebd73f75dc2b9695856fbab9e34daef434ba04a50f270",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "97f772a27181dfc7ef51b3e64b86bd42e682753b6855fdc58d259ecbed501fd4"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "32c2bc36e19657f82a30ff6c35d1dca5ae1fb27dcc78eb6daced356d7d56d68c",
+      "image_3": "0f3420e07d5a6b1a2bea5e952d8fb59015143039c31d06d1089e1419fceaf0a4",
+      "velodyne": "f0363d89da2353380738088da95f183f52301d28149f9f468aab847af3c77eea"
+    }
+  },
+  {
+    "sequence": "0001",
+    "split": "train",
+    "group": 1,
+    "frames": 447,
+    "nominal_seconds": [
+      0,
+      44.6
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": [
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    "labels": {
+      "Car": {
+        "valid": 2681,
+        "occluded": 1721,
+        "identities": 89
+      },
+      "Pedestrian": {
+        "valid": 112,
+        "occluded": 53,
+        "identities": 3
+      }
+    },
+    "sha256": {
+      "oxts": "648f32c9c1a1436bdb9d0250f3c667086fd4f20d46f407118676db69992327a2",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "267c8158eba4581729f84ba971d7c35bb8a0bf1bd3443b7edb6e601cbc21d08a"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "5274b2732f00c3cc2dad190d3c30b268f8e4e60bf4f5f59d53411592183a3cd2",
+      "image_3": "ef9ee215098f08034c21342029fd700b95d488545811df9f6742404cd94d8f06",
+      "velodyne": "00c9b27e161b889d35e27948027f0ead6ba3f1c258348707ab97e52e63f0adbc"
+    }
+  },
+  {
+    "sequence": "0002",
+    "split": "train",
+    "group": 1,
+    "frames": 233,
+    "nominal_seconds": [
+      0,
+      23.2
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 1032,
+        "occluded": 557,
+        "identities": 15
+      },
+      "Pedestrian": {
+        "valid": 180,
+        "occluded": 0,
+        "identities": 1
+      }
+    },
+    "sha256": {
+      "oxts": "d391ad000620656dfcf79a66dd24b176cbcbb33a95247daed9a0593c7c0188c0",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "ba5e11b8a27de653adba8d0641dc0abcb8e3e4d854eb391699748a568e1fe24d"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "c9b1785ed1a7029be3a1ca3c933d2d556a1bb479d64ff9117e4166dd09af31db",
+      "image_3": "b820df9a6e41623d29373a2c6f52f3aee70a1b40938e6865fe54c5aac28860bb",
+      "velodyne": "a27fc25cd4199d3a562433f07a0c85bb5ab5bfda6f81ffc5c300ad6526423efc"
+    }
+  },
+  {
+    "sequence": "0003",
+    "split": "train",
+    "group": 1,
+    "frames": 144,
+    "nominal_seconds": [
+      0,
+      14.3
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 363,
+        "occluded": 102,
+        "identities": 8
+      },
+      "Pedestrian": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      }
+    },
+    "sha256": {
+      "oxts": "995b1d1881ad4a9325102455acb2c0bf08edcfb05d72a1ce588d65e72faf32c2",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "1e7ae668ee7ff2a040edbad648fe4a978557028ca39ef7e1a05ef3f8ec3aa9e9"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "163ee2d8ede9225c757ac8565f690f3e7e8aa7dadfb121bc195aa2f23a6c93fd",
+      "image_3": "26711b43ac9f93e9d48cc050b03c09ad0140faa8db665f8c0ee4e6a959eb91ad",
+      "velodyne": "6a4ca17bb25f81ee96a5b61e078b3def86d3493ebae4f80950111a178fd487f0"
+    }
+  },
+  {
+    "sequence": "0004",
+    "split": "train",
+    "group": 1,
+    "frames": 314,
+    "nominal_seconds": [
+      0,
+      31.3
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 818,
+        "occluded": 441,
+        "identities": 26
+      },
+      "Pedestrian": {
+        "valid": 65,
+        "occluded": 45,
+        "identities": 5
+      }
+    },
+    "sha256": {
+      "oxts": "cb14415f36aa2388541a98a0946a473815d153490e7a94ea2e9ab30279b57773",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "ef85ef77e0769b1902a9e7af17688fba3366e2265157490aa0cf6bc702377757"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "8ad2a72d63514692a2be1c42bb9f3cb5809f7ba302dd5d44eb87be9c82a35d6b",
+      "image_3": "18fcebc8c487973edd91b60b1a7f30a248dd4d9d1be5dbb9fdbed018353b6279",
+      "velodyne": "04e61a40783b0c6de4763046e62bfa861c088f542240802731893ebfdc42a49e"
+    }
+  },
+  {
+    "sequence": "0005",
+    "split": "train",
+    "group": 1,
+    "frames": 297,
+    "nominal_seconds": [
+      0,
+      29.6
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 1275,
+        "occluded": 445,
+        "identities": 33
+      },
+      "Pedestrian": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      }
+    },
+    "sha256": {
+      "oxts": "1acc32795c967a443bd5b27aa5becd24429c1ee92f7c7d23dd7e0c0c56aac5b9",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "69366a60b3b7636937bf7e78b91959ca9f239f05e3dcbd90737f1753bf06232e"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "8b96ab38b06dd707e878504d973090270379f14c03af2370507b1966810c0086",
+      "image_3": "6c22611237ec5d4f0631fe24b9bf07c7ac933137bab6b02dcb031c707a28587b",
+      "velodyne": "458244fccc5fd57547b7f73d12e834d337ad71cbdb36caeaadeeef91487678a6"
+    }
+  },
+  {
+    "sequence": "0006",
+    "split": "train",
+    "group": 1,
+    "frames": 270,
+    "nominal_seconds": [
+      0,
+      26.9
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 550,
+        "occluded": 164,
+        "identities": 11
+      },
+      "Pedestrian": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      }
+    },
+    "sha256": {
+      "oxts": "1babadbc3516e903075179f90f96dacb99651092a4f13f2e681ece4f492640db",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "9b712c3530e7383aa144881e40409426618fae9002d7bb51050dcd81925320df"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "43b53ff6f01a38f89091e96bede6c7031e5003d2230ad13a8cb364a3b7cb32e7",
+      "image_3": "7ced3ff48cca8682d54d013b3da12445b9dd97446f98641e26c337da4c9b9eff",
+      "velodyne": "826416918de4bc5622ffc9d85be66a828f0a231aaa5756a76ffbdefc639c1dc9"
+    }
+  },
+  {
+    "sequence": "0007",
+    "split": "train",
+    "group": 1,
+    "frames": 800,
+    "nominal_seconds": [
+      0,
+      79.9
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 2258,
+        "occluded": 871,
+        "identities": 53
+      },
+      "Pedestrian": {
+        "valid": 67,
+        "occluded": 8,
+        "identities": 2
+      }
+    },
+    "sha256": {
+      "oxts": "cceaac21462898f57da37c2da007ad02311078d4b389b93f26275407299327b2",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "4317d123e35dd351f3055ca5393f64b5e454ef785f40b67996c69ca363fe23ec"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "2b9dac374cec6df15365082f163393f271467e471e6acca25cae0fe3b726fd14",
+      "image_3": "f1c5f28696125327a1aba90ece17c046089143a74b050db6af6c518ab2602311",
+      "velodyne": "1f0b094a0d845e0fb2fd429fd01b03ef422e954b1638db570af63c3fc83c4d4a"
+    }
+  },
+  {
+    "sequence": "0008",
+    "split": "train",
+    "group": 2,
+    "frames": 390,
+    "nominal_seconds": [
+      0,
+      38.9
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 1046,
+        "occluded": 131,
+        "identities": 21
+      },
+      "Pedestrian": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      }
+    },
+    "sha256": {
+      "oxts": "4818a947f1238cc56e118beccce04d8757c40d0dbb0b00aa748872b89f082b64",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "6d67d1044f50e8cfdb4283f474191a9045bd166813beff4451ee668f542ff5b5"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "1198f1ded93327a16897fe7a89adeab0ac059b8467402440e6ba93e40f8425f3",
+      "image_3": "fe317d256e9115e793c6a2aafb251927325a168b199e0c4c0e831c55e4374c15",
+      "velodyne": "c003f5a356bd544d1091696e6106bbab41b5badabffc7703264bf7f566c68d4b"
+    }
+  },
+  {
+    "sequence": "0009",
+    "split": "train",
+    "group": 2,
+    "frames": 803,
+    "nominal_seconds": [
+      0,
+      80.2
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 2858,
+        "occluded": 1752,
+        "identities": 80
+      },
+      "Pedestrian": {
+        "valid": 29,
+        "occluded": 29,
+        "identities": 1
+      }
+    },
+    "sha256": {
+      "oxts": "28e1b1454e09e78df8214543a235e0e8420698e31b8450455b78d384677d5bc2",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "3bfe22ce430bdfb73923c4df2778879b3b637dfa00e8d5e4a2c42f0cfb97c953"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "b08c7ccb50850af5eb8b68349a805694796deb54464d1ec45a9da290ee0dae51",
+      "image_3": "68d49975e1bd97d10234fee5afa8b574b93662645ccf85fa74b842b6069e9052",
+      "velodyne": "4cd62d287b922843254281ac1369a1c836861f544c1fbdc78a6afcf2765c753f"
+    }
+  },
+  {
+    "sequence": "0010",
+    "split": "evaluation",
+    "group": 3,
+    "frames": 294,
+    "nominal_seconds": [
+      0,
+      29.3
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 603,
+        "occluded": 139,
+        "identities": 13
+      },
+      "Pedestrian": {
+        "valid": 30,
+        "occluded": 0,
+        "identities": 2
+      }
+    },
+    "sha256": {
+      "oxts": "d6a69f2b42de9e34357d7c3b581608a8eba2d4c57653da16e2401a7935395968",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "d4a1862adb05c25c6a701dcdb28d79062666ad439407242631548dbff0f7bbf6"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "db91b995da3ddd097bb5e5def5fb6d7eeca8156e7f3590528898605397066e43",
+      "image_3": "b99384c0e087fc4faceac8157873c4a78a8a330ca8f589fb9c28f6e7bfa9ece9",
+      "velodyne": "ac120c4b7394ef1731beb637dcd51a73378ce804c48dcc13e3e63b72bf6779cd"
+    }
+  },
+  {
+    "sequence": "0011",
+    "split": "evaluation",
+    "group": 4,
+    "frames": 373,
+    "nominal_seconds": [
+      0,
+      37.2
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 3405,
+        "occluded": 2016,
+        "identities": 52
+      },
+      "Pedestrian": {
+        "valid": 201,
+        "occluded": 120,
+        "identities": 5
+      }
+    },
+    "sha256": {
+      "oxts": "cf30652118322b5f072aab5c3c2247ceb361c5037d5260bd8f22e5fe556efb5f",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "0e230c252827d4b3b10032cd131b462c9f05ed493c06171d3e3aa78ad62eaf5e"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "2e107b02d1b4f5ae301ac0382dd122d14b567543b984d480cfe3d7df98bcb0ed",
+      "image_3": "109380efc1a200a63ea3f97fa779310497a8bf9f7501ed35ef90a547da3663d6",
+      "velodyne": "2c54a67dd1c300c361f684cf6d7c0dcb95b4b168022596ca6a02061e344e5924"
+    }
+  },
+  {
+    "sequence": "0012",
+    "split": "evaluation",
+    "group": 4,
+    "frames": 78,
+    "nominal_seconds": [
+      0,
+      7.7
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 144,
+        "occluded": 16,
+        "identities": 2
+      },
+      "Pedestrian": {
+        "valid": 64,
+        "occluded": 11,
+        "identities": 1
+      }
+    },
+    "sha256": {
+      "oxts": "587a3e2d75d93c22e4b97e95e2e73d2b9d07775d92b04678b2bd17d4937141f2",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "304d0bf651529249e1b3a997114376f7c74c9df815d1a7ecf5654fdf3c3552d6"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "8b6371b7aaa7cfaa7354b389f9697a4f9122d692c8bc85494f4b1ddceca2ad92",
+      "image_3": "c89289d237724479e85ee618824e3e489b92eb2a993e3f3997bf700a7f3f5049",
+      "velodyne": "bfb8a5e807ad9599c9b6dde4ca303a8ce61fc50c6d7146f240c07685d5811810"
+    }
+  },
+  {
+    "sequence": "0013",
+    "split": "evaluation",
+    "group": 5,
+    "frames": 340,
+    "nominal_seconds": [
+      0,
+      33.9
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 55,
+        "occluded": 38,
+        "identities": 2
+      },
+      "Pedestrian": {
+        "valid": 929,
+        "occluded": 129,
+        "identities": 42
+      }
+    },
+    "sha256": {
+      "oxts": "4f406f2f2821038c461d59fe0f41c18d5c0f4af6d0514a519832a186a0454bdb",
+      "calib": "56a59ba57b98682de8d4d97de940dab6b092deddc0e275b41385cf8ac2160547",
+      "label_02": "29275f8a808298e4c816787bcc68d8cb891a1eeaf29e80081548af4493a41180"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "38f19bf1b1bb32c318da5b19e7be03a2a886364d10fcc12346a6524b06ee706e",
+      "image_3": "5a024026b8c52d814aa0dcbf601c69fcbf36626d680fbf793b25343bdef8af37",
+      "velodyne": "1e1c4a0fda2ba8854f4c887eff6ae0da626155333ac5b81a11ca04b15c8795bd"
+    }
+  },
+  {
+    "sequence": "0014",
+    "split": "development",
+    "group": 0,
+    "frames": 106,
+    "nominal_seconds": [
+      0,
+      10.5
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 455,
+        "occluded": 255,
+        "identities": 14
+      },
+      "Pedestrian": {
+        "valid": 122,
+        "occluded": 72,
+        "identities": 2
+      }
+    },
+    "sha256": {
+      "oxts": "972a12e2a49105ce35478262c85ec3e96034500c80747b499918b9997490078a",
+      "calib": "464f634100ba5a38f8c82d2f939f854af715182ec4c44733d89e1d1ea3b826bd",
+      "label_02": "2410ee567142c11f4e0c62da47bc1ea3dafbb339eb50ce1e581a9b3b8bcb8d47"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "11fae9125a9698ee1a7777cabe7c089d0c6cb5c66f552642baab264cb5356ab0",
+      "image_3": "766b85cbc34980eb35eea4e1a28ab93e6c9853b5c4874a649bffa271d305e824",
+      "velodyne": "c508e300d1fb0a834fb5b867225cbfa6a302db05208b503d79fafddb8976ddf2"
+    }
+  },
+  {
+    "sequence": "0015",
+    "split": "development",
+    "group": 0,
+    "frames": 376,
+    "nominal_seconds": [
+      0,
+      37.5
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 899,
+        "occluded": 187,
+        "identities": 9
+      },
+      "Pedestrian": {
+        "valid": 752,
+        "occluded": 348,
+        "identities": 11
+      }
+    },
+    "sha256": {
+      "oxts": "0c8232e682d971fd7f5664d2884e678c71296ae0645998c58c61792199ea2af6",
+      "calib": "464f634100ba5a38f8c82d2f939f854af715182ec4c44733d89e1d1ea3b826bd",
+      "label_02": "54787b567aa27c390c345b51e1b408ce0b07ec321b26496ee66a8cf05c2fa40c"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "ee5d89bbdf3c5a2a798dcfefc25c6694d4b13b20d122b5a993d86af04cbe7a71",
+      "image_3": "9b83e43841768a9f75bdd4895d04d7548c4d7201e3870f64a1ab049122734b35",
+      "velodyne": "10dea0bb56910bb64032c7c3caba03c8f758a7cad27c24805fa80cf92a5209b8"
+    }
+  },
+  {
+    "sequence": "0016",
+    "split": "development",
+    "group": 0,
+    "frames": 209,
+    "nominal_seconds": [
+      0,
+      20.8
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 836,
+        "occluded": 718,
+        "identities": 4
+      },
+      "Pedestrian": {
+        "valid": 2027,
+        "occluded": 707,
+        "identities": 19
+      }
+    },
+    "sha256": {
+      "oxts": "86f5cc3d367cc0d4fabbede35d8ae27d3898a8ffd86302acb1b88439b5550718",
+      "calib": "464f634100ba5a38f8c82d2f939f854af715182ec4c44733d89e1d1ea3b826bd",
+      "label_02": "28ea0edb2f582bb9b6de436d33103ae65f8c6a7b44142d72b08385ee3ea78c75"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "0d06cf04dbc663bcccfb2c298923c916e2d3dbf8ed25532e423273f4bc8e2043",
+      "image_3": "aca26c0b93aed26d217c90907d07055b13b890dad6d9bb7dbda61f7d465b938f",
+      "velodyne": "7598a3cd9c51e362f8a8b4f623cca0235bc1b6a38450b9e20189d704d2fe1857"
+    }
+  },
+  {
+    "sequence": "0017",
+    "split": "development",
+    "group": 0,
+    "frames": 145,
+    "nominal_seconds": [
+      0,
+      14.4
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      },
+      "Pedestrian": {
+        "valid": 782,
+        "occluded": 187,
+        "identities": 9
+      }
+    },
+    "sha256": {
+      "oxts": "73cb8614ff2f6bbf8a8cee0a673b512e6d47959ed30a7850861ed23003536503",
+      "calib": "464f634100ba5a38f8c82d2f939f854af715182ec4c44733d89e1d1ea3b826bd",
+      "label_02": "0858eba06de0852b5bae8c2101eeac9ea4ad53f52c1af32b132f1aeb8d45f2cd"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "e7e8286d78316ef99a22dcbe25666a6567e63f9a8e09949dbce02d99f9c81e21",
+      "image_3": "8b0e98c2083cec5f7fcb11bade086e912f567d17e3f1aea7bc6e7454c296e0f2",
+      "velodyne": "d7c8413c5c08cc9250969aaa3c75256cd9c0640a5612cf44706ae8a46b30b654"
+    }
+  },
+  {
+    "sequence": "0018",
+    "split": "evaluation",
+    "group": 6,
+    "frames": 339,
+    "nominal_seconds": [
+      0,
+      33.8
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 1354,
+        "occluded": 407,
+        "identities": 18
+      },
+      "Pedestrian": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      }
+    },
+    "sha256": {
+      "oxts": "5454e5207a0541c45abd40f40b5fa4bba3b9203c63f5c2bed70cf8622722ae33",
+      "calib": "b753d890345330bbb2bc921d656c1eda5a8190946c841424fe3611437d909a01",
+      "label_02": "02298e3cd13a77eb14b511aa66c8dd126680305f856bc4247fe2971b9598b0d8"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "d7541a44b573ce367644c7d15b2b387171d400c2d07a4b8f23ea67b4f758da7b",
+      "image_3": "b4567b5f0ca5c7835b0ac89f69d0fb1978c886144d83e2740d263ac47657f73e",
+      "velodyne": "d6c08648bb3a0cb63db54d1c6dac8a4f07c3815ecac6ef4cfb3b2a45ecafca75"
+    }
+  },
+  {
+    "sequence": "0019",
+    "split": "evaluation",
+    "group": 6,
+    "frames": 1059,
+    "nominal_seconds": [
+      0,
+      105.8
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 927,
+        "occluded": 360,
+        "identities": 7
+      },
+      "Pedestrian": {
+        "valid": 6088,
+        "occluded": 2154,
+        "identities": 62
+      }
+    },
+    "sha256": {
+      "oxts": "0051b2f95ea9ceb14cb6850d2efa2c594f7c41cee10fc0b5347d5a14982f0ec7",
+      "calib": "b753d890345330bbb2bc921d656c1eda5a8190946c841424fe3611437d909a01",
+      "label_02": "721ac76b2353f019003c91d5de1b17ba87da966ce52437709af02fa6750ff125"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "e4d370cae91416ff44a23b9c863b3fa67f154241a7f27af9932471ca96e315b1",
+      "image_3": "99b84f48c3af89b2e58daed16ce7d38d510147b41d516c9ada0aac25aa448662",
+      "velodyne": "69c3ad18f0ffdb83e939da003c0c5d5666d54a473b76e3a776062d9d5a43c4a4"
+    }
+  },
+  {
+    "sequence": "0020",
+    "split": "evaluation",
+    "group": 7,
+    "frames": 837,
+    "nominal_seconds": [
+      0,
+      83.6
+    ],
+    "history": "metadata only before split",
+    "missing": {
+      "image_2": [],
+      "image_3": [],
+      "velodyne": []
+    },
+    "labels": {
+      "Car": {
+        "valid": 5497,
+        "occluded": 2699,
+        "identities": 113
+      },
+      "Pedestrian": {
+        "valid": 0,
+        "occluded": 0,
+        "identities": 0
+      }
+    },
+    "sha256": {
+      "oxts": "91e04acb2f62b38cbc7c40d3ea54df0302abe8bdad6942f04e2e2a31948d6460",
+      "calib": "ff301b07d1f5f4491366b2c09bbb624e23d0be411a50e0384659893793c84cc7",
+      "label_02": "8e14201118adc5264ec228650715bcf5828a43abdf066cc2a02ac15982f23a2a"
+    },
+    "ordered_crc_sha256": {
+      "image_2": "400d88d5df7688eab1309ce96b2781421d995999f9c84b8a37947b903ebb80a3",
+      "image_3": "67c60f2bf192e4df81f8e283c1a8452dce934254e48b1771d506c94bbf4fa27e",
+      "velodyne": "fa74cb290161ca00491e9bad4160b217b33dece8d2316626ec54f8991346260c"
+    }
+  }
+]
