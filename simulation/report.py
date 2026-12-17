@@ -17,6 +17,15 @@ def table(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def timing_columns(r: dict) -> dict:
+    record = {}
+    for i, module in enumerate(("sensing_tracking", "planning")):
+        record[module + "_cold_ms"] = r["cold_ms"][i]
+        for j, key in enumerate(("p50", "p95")):
+            record[module + "_" + key + "_ms"] = r["p50_p95_ms"][j][i]
+    return record
+
+
 def generate(run: Path, dest: Path) -> None:
     proof = verify(run)
     if proof["mode"] != "matrix":
@@ -28,10 +37,7 @@ def generate(run: Path, dest: Path) -> None:
         scene, seed, method, condition = key.split("-")
         record = dict(scene=scene, seed=seed, method=method, condition=condition)
         record.update({k: v for k, v in r.items() if not isinstance(v, (dict, list))})
-        for i, module in enumerate(("sensing_tracking", "planning")):
-            record[module + "_cold_ms"] = r["cold_ms"][i]
-            for k, value in zip(("p50", "p95"), r["p50_p95_ms"][i], strict=True):
-                record[module + "_" + k + "_ms"] = value
+        record.update(timing_columns(r))
         for horizon, pred in r["predictions"].items():
             for k, value in pred.items():
                 if isinstance(value, list):

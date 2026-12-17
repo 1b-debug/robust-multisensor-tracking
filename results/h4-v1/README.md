@@ -25,7 +25,7 @@ The 18 degraded pairs gained 0.00329 m in mean minimum clearance, missing the pr
 
 ### 复现 / Reproduction
 
-Use the pinned sibling repositories in the [protocol](../../simulation/protocol.md) and run from the flagship root. Use fresh output paths. Compare the numeric trajectory statistics and paired differences. Timing and gzip file hashes vary. Empty TTC and passage cells mean no valid sample and non-completion respectively.
+Run from the flagship root with robotics-state-estimation at `2d16cc962db8e5610643745bef3c0cc247191231`, mot17-kalman-tracker at `472937f0d7410775da83147040ee5dad52d7ebb7` and vehicle-path-tracking at `1c986a7f7d2ac22e0c2e8d09644a6600de03b5d1`. Only the separate raw pilot used coco2017-scratch-detector at `5bbc821112aa5e327ee0ce70c7f0aaec641304f7`. The box matrix snapshot includes that sibling at `e136d3a88f404fe89bbbbf0f8ea9846a8bf66a7d` without invoking it. Use fresh output paths. Empty TTC and passage cells mean no valid sample and non-completion respectively. The initial export at 714ece2 transposed planning P50 and sensing P95. This corrected table uses the same trajectories and reads the percentile axis first. Use this revision to generate reports. Timing and gzip file hashes vary.
 
 ```sh
 python -m simulation matrix runs/matrix
