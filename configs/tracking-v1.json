@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "split_sha256": "1ff7c70a595eb03e31f8612c189a50460af4fd5f222188813a3f27582e403599",
+  "camera_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+  "seed": 731,
+  "point_seeds": [
+    17,
+    29,
+    43
+  ],
+  "primary": [
+    "dark",
+    "half",
+    "sparse",
+    "joint",
+    "occlusion",
+    "camera5",
+    "camera10",
+    "camera20",
+    "lidar5",
+    "lidar10",
+    "lidar20"
+  ],
+  "additional": [
+    "clean",
+    "both5",
+    "both10",
+    "both20"
+  ],
+  "matrix": [
+    {
+      "methods": [
+        "F",
+        "QI",
+        "Q",
+        "I"
+      ],
+      "conditions": "all"
+    },
+    {
+      "methods": [
+        "V",
+        "L"
+      ],
+      "conditions": [
+        "clean",
+        "dark",
+        "half",
+        "sparse",
+        "joint",
+        "occlusion"
+      ]
+    },
+    {
+      "methods": [
+        "Ffix",
+        "QIfix"
+      ],
+      "conditions": [
+        "clean",
+        "dark",
+        "half",
+        "sparse",
+        "joint"
+      ]
+    },
+    {
+      "methods": [
+        "Fsingle",
+        "QIsingle"
+      ],
+      "conditions": [
+        "clean",
+        "joint"
+      ]
+    },
+    {
+      "methods": [
+        "QP17",
+        "QP29",
+        "QP43",
+        "screen17"
+      ],
+      "conditions": [
+        "clean",
+        "half",
+        "sparse",
+        "joint"
+      ]
+    },
+    {
+      "methods": [
+        "F24"
+      ],
+      "conditions": [
+        "both5",
+        "both10",
+        "both20"
+      ]
+    }
+  ],
+  "bootstrap": {
+    "seed": 31415,
+    "draws": 10000
+  },
+  "criteria": {
+    "benefit": 0.5,
+    "clean_floor": -0.5,
+    "complement": 0.25,
+    "recovery_rate_gain": 0.05
+  }
+}

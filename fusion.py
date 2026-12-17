@@ -78,12 +78,14 @@ class Fusion:
         *,
         paired_birth=False,
         fixed_gate=False,
+        common_initial_covariance=False,
     ):
         if mode not in {"V", "L", "F", "Q", "I", "QI"}:
             raise ValueError("invalid fusion method")
         self.mode = mode
         self.paired_birth = paired_birth
         self.fixed_gate = fixed_gate
+        self.common_initial_covariance = common_initial_covariance
         self.backend = backend
         self.max_age = max_age
         self.tracks = []
@@ -177,7 +179,10 @@ class Fusion:
             policy = self.mode if self.mode not in ("V", "L") else "F"
             noise = {s: AdaptiveNoise(policy) for s in ("camera", "lidar")}
             covariance = np.eye(6) * 25
-            covariance[:3, :3] = variance(o, rotation) * noise[o.sensor].scale(o.quality)
+            initial_scale = (
+                1.0 if self.common_initial_covariance else noise[o.sensor].scale(o.quality)
+            )
+            covariance[:3, :3] = variance(o, rotation) * initial_scale
             life = Lifecycle(max_age=self.max_age, min_hits=2)
             life.update(frame, True)
             self.tracks.append(

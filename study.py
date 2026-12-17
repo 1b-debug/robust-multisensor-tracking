@@ -92,6 +92,9 @@ def select(row: dict, condition: str, active: bool, method: str) -> tuple:
 
 def replay(rows: list, cal: Calibration, method: str, condition: str, backend: str):
     from fusion import Fusion, visible_tracks
+    from contracts import RiskMonitor
+
+    monitor = RiskMonitor()
 
     if condition not in CONDITIONS or method not in MODES:
         raise ValueError("unregistered method or degradation")
@@ -102,6 +105,7 @@ def replay(rows: list, cal: Calibration, method: str, condition: str, backend: s
         max_age=24 if method == "F24" else 12,
         paired_birth=not method.endswith("single"),
         fixed_gate=method.endswith("fix"),
+        common_initial_covariance=True,
     )
     periods = (
         windows(len(rows), GAPS.get(condition, ("", 10))[1])
@@ -116,6 +120,7 @@ def replay(rows: list, cal: Calibration, method: str, condition: str, backend: s
         start = time.perf_counter()
         result = model.step(i, row["t"], np.array(row["pose"]), obs)
         visible = visible_tracks(result, cal.left, shape)
+        result["risk"] = monitor.step(result, visible)
         elapsed = time.perf_counter() - start
         result["visible"] = [dict(id=tr["id"], bbox=tr["bbox"]) for tr in visible]
         result["input"] = trace
@@ -163,6 +168,7 @@ def run(
         for m in (fusion, lifecycle, robotics_estimation, metrics, overlap)
     }
     source["study"] = receipt(Path(__file__))
+    source["contracts"] = receipt(ROOT / "contracts/__init__.py")
     if backend == "cpp":
         source["cpp"] = receipt(Path(os.environ["ROBOTICS_ESTIMATION_LIB"]))
     base = dict(

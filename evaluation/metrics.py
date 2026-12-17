@@ -284,6 +284,8 @@ def diagnose(
         count = 0
         ade = []
         fde = []
+        hold_ade = []
+        hold_fde = []
         for i, gid in target:
             final = offsets.get(round(float(times[i] + h), 6))
             if final is None or not all(
@@ -291,7 +293,12 @@ def diagnose(
             ):
                 continue
             count += 1
-            pred = tracks.get((i, owner.get((i, gid))), {}).get("forecast", {})
+            track = tracks.get((i, owner.get((i, gid))), {})
+            pred = track.get("forecast", {})
+            if not pred:
+                continue
+            origin = (np.asarray(frames[i]["pose"]) @ np.r_[track["center"], 1.0])[:3]
+            hold = []
             distances = []
             for j in range(i + 1, final + 1):
                 key = str(round(float(times[j] - times[i]), 6))
@@ -304,16 +311,21 @@ def diagnose(
                 if not np.isfinite(error):
                     raise ValueError("nonfinite forecast")
                 distances.append(error)
+                hold.append(float(np.linalg.norm(origin - truth[:3])))
                 if j == final:
                     fde.append(error)
+                    hold_fde.append(hold[-1])
             if len(distances) == final - i:
                 ade.append(float(np.mean(distances)))
+                hold_ade.append(float(np.mean(hold)))
         forecasts[str(float(h))] = {
             "eligible": count,
             "ade_n": len(ade),
             "fde_n": len(fde),
             "ade_m": average(ade),
             "fde_m": average(fde),
+            "hold_ade_m": average(hold_ade),
+            "hold_fde_m": average(hold_fde),
             "ade_coverage": len(ade) / count if count else None,
             "fde_coverage": len(fde) / count if count else None,
         }
