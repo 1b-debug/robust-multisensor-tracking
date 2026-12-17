@@ -1,0 +1,471 @@
+{
+  "contrast": {
+    "normal": {
+      "n": 6,
+      "delta_m": 0.1687790919861334,
+      "extra_collisions": 0,
+      "extra_timeouts": 0,
+      "common_completions": 6,
+      "delta_s": -0.016666666666666607
+    },
+    "degraded": {
+      "n": 18,
+      "delta_m": 0.003290909319891412,
+      "extra_collisions": 0,
+      "extra_timeouts": 0,
+      "common_completions": 18,
+      "delta_s": -0.016666666666666607
+    },
+    "supported": false,
+    "failures": [
+      "merge-101-O-normal",
+      "merge-202-O-normal",
+      "merge-303-O-normal"
+    ]
+  },
+  "case": "merge-101-O-normal",
+  "groups": {
+    "F-joint": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.683333333333334,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.3353901622427125,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 5.704629261514665,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.1511681477597233,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 19.04099180120625,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.05008296088044808,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "F-normal": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.683333333333334,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.248962874609463,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 21.02296151291267,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 1.9181344243532026,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 7.508149678756075,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04466746904331498,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "F-occlusion": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.683333333333334,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.2549267588840176,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 11.789771957405312,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 1.7957113748421194,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 8.53488138242173,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04343047156778923,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "F-outage": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.683333333333334,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 2.669100705099425,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 21.803251239459595,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.0987740001642132,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 11.332663328046028,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.05189146866076673,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "O-normal": {
+      "n": 6,
+      "completed": 3,
+      "collisions": 3,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 10.5,
+        "n": 3
+      },
+      "min_separation": {
+        "mean": 2.116895661584042,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 2.205332694244428,
+        "n": 3
+      },
+      "rms_accel": {
+        "mean": 2.4420166179923153,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 10.340700739998864,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.019223593242858845,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "QI-joint": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.666666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.0950675965091294,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 8.212298482925105,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.173167543382245,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 19.428800115098134,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04561642589835631,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "QI-normal": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.666666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.417741966595597,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 17.74369608051483,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 1.9236088962008466,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 8.222044754566825,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04222249889032797,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "QI-occlusion": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.666666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.360142869754596,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 6.722085109049119,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 1.8158232643356371,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 9.90114868993029,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04063589106161859,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "QI-outage": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.666666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 2.8140798879221034,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 19.136148661295348,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.0808507795698485,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 11.27607634648639,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04601429254709045,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "V-joint": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 12.0,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.8022431210031638,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 2.2591445423622125,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.2760147636378023,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 23.47284798206139,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.04206405360723363,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "V-normal": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.916666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.339051185227759,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 14.468161053561818,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.144681607905669,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 13.545500661161473,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.05859127180849201,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "V-occlusion": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.916666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.6581939637738254,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 7.193618693385432,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.013553346977415,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 12.752403305158102,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.0562744557458197,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    },
+    "V-outage": {
+      "n": 6,
+      "completed": 6,
+      "collisions": 0,
+      "timeouts": 0,
+      "passage_s": {
+        "mean": 11.916666666666668,
+        "n": 6
+      },
+      "min_separation": {
+        "mean": 3.339051185227759,
+        "n": 6
+      },
+      "min_ttc": {
+        "mean": 14.468161053561818,
+        "n": 6
+      },
+      "rms_accel": {
+        "mean": 2.144681607905669,
+        "n": 6
+      },
+      "rms_jerk": {
+        "mean": 13.545500661161473,
+        "n": 6
+      },
+      "lateral_rmse": {
+        "mean": 0.05859127180849201,
+        "n": 6
+      },
+      "stall_s": {
+        "mean": 0.0,
+        "n": 6
+      }
+    }
+  }
+}
