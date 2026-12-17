@@ -25,14 +25,14 @@ def prepare(frames: list[dict], labels: Path, category: str) -> tuple:
             raise ValueError("label outside sequence")
         if row[2] != category or int(row[3]) > 0 or int(row[4]) > 2:
             continue
-        h, w, l, x, y, z, yaw = map(float, row[10:17])
+        h, w, length, x, y, z, yaw = map(float, row[10:17])
         if z <= 0 or int(row[1]) < 0:
             raise ValueError("invalid ground truth")
         gt[i].append(
             {
                 "id": int(row[1]),
                 "center": [x, y - h / 2, z],
-                "dimensions": [l, w, h],
+                "dimensions": [length, w, h],
                 "yaw": yaw,
                 "bbox": list(map(float, row[6:10])),
             }

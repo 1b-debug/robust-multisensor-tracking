@@ -109,6 +109,8 @@ def test_recovery_and_prediction(tmp_path):
     assert report["wrong_first"] == 1
     assert report["mean_delay_s"] == pytest.approx(0.1)
     assert report["forecast"]["1.0"]["ade_m"] == 0
+    assert report["forecast"]["1.0"]["hold_ade_m"] == 0
+    assert report["forecast"]["1.0"]["hold_fde_m"] == 0
     assert report["forecast"]["1.0"]["ade_n"] == 3
     assert report["forecast"]["2.0"]["ade_m"] is None
 
