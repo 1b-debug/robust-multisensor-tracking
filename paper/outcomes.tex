@@ -1,0 +1,56 @@
+\clearpage
+\sect{主要结果与异质性}{Primary outcome and heterogeneity}
+\bi{二维评估使用 TrackEval 1.3.0 的 KITTI 读取和忽略规则。内部三维保留同样对象和预测，以旋转框交并比替换二维相似度。先求地面多边形交面积，再乘高度交集。HOTA 在 0.05--0.95 的 19 个阈值上平均 $\sqrt{\mathrm{DetA}\,\mathrm{AssA}}$，乘 100。所有分数均为本地结果。}{For 2D we use the KITTI reader and ignore rules in TrackEval 1.3.0. The internal 3D metric retains those instances and predictions, replacing 2D similarity by oriented intersection over union. Intersection volume is ground-plane intersection area times vertical overlap. HOTA averages $\sqrt{\mathrm{DetA}\,\mathrm{AssA}}$ over 19 thresholds from 0.05 to 0.95 and scales by 100. All scores are local.}\cite{HOTA}
+\begin{center}
+\includegraphics[width=\linewidth]{tracking.pdf}
+\captionof{figure}{\bi{车辆 QI 相对 F 的配对差。菱形为主均值，横线为逐项 95\% 分块区间，未作多重校正。}{Paired Car changes. The diamond marks the primary mean. Lines are marginal 95\% block intervals without multiplicity adjustment.}}
+\end{center}
+\bi{H1 未获支持。均差 $+0.157$ 点，低于 0.5，区间跨零。正常 $+0.146$ 点符合容忍要求。低照 $+1.003$，联合 $-0.401$。点保留 50\% 和 25\% 分别为 $-1.364$ 和 $+1.175$。非单调结果提示候选集合改变，不足以据此选择部署强度。}{H1 is unsupported. The mean of $+0.157$ falls short of 0.5 and the interval crosses zero. The clean change of $+0.146$ meets tolerance. Low light yields $+1.003$ and joint degradation $-0.401$. Retaining 50\% and 25\% of points yields $-1.364$ and $+1.175$. This non-monotonicity could reflect changing candidate sets. It cannot select a deployment intensity.}
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}\toprule
+\bi{序列}{Sequence}&0010&0011&0012&0013&0018&0019&0020\\\midrule
+QI $-$ F&$-0.125$&$1.161$&$-0.032$&$-0.441$&$0.317$&$-0.095$&$0.315$\\\bottomrule
+\end{tabular}
+\captionof{table}{\bi{各序列 11 条件等权均差，单位为点。}{Equal-weight mean change across 11 conditions per sequence, in points.}}
+\end{center}
+\bi{行人均差 $+0.495$ 点，仅五个非空序列和四个非空块。0019 占 6088/7312 条行人标注。三次全空抽样不计入区间。空类误报留在原表。}{Pedestrians change by $+0.495$ points across just five nonempty sequences and four nonempty blocks. Sequence 0019 contains 6088/7312 pedestrian annotations. Three all-empty draws are excluded from interval estimation. False positives for empty classes remain in the tables.}
+
+\clearpage
+\sect{消融与一次阈值失配}{Ablations and a threshold crossing}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+&\multicolumn{2}{c}{\bi{正常}{Clean}}&\multicolumn{3}{c}{\bi{联合退化}{Joint}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+&2D HOTA&3D HOTA&3D HOTA&3D DetA&3D AssA\\\midrule
+V&24.633&11.443&8.871&9.849&8.217\\
+L&19.332&12.796&10.335&5.077&24.872\\
+F&27.202&17.981&15.799&13.394&20.032\\
+Q&27.215&17.855&15.725&13.118&20.038\\
+I&27.555&18.537&15.712&13.542&19.469\\
+QI&27.175&18.127&15.398&13.047&19.832\\\bottomrule
+\end{tabular}
+\captionof{table}{\bi{车辆序列宏平均，越大越好。V 为视觉，L 为激光雷达。}{Car sequence macro means, higher is better. V uses vision and L uses LiDAR.}}
+\end{center}
+\bi{在 11 个条件下，Q 和 I 相对 F 的均差分别为 $+0.039$、$+0.223$ 点。QI 相对 Q 为 $+0.118$，区间 $[-0.076,0.388]$，相对 I 为 $-0.066$，区间 $[-0.211,0.121]$。均未满足 H2 的双重 0.25 点要求。}{Over eleven conditions, Q and I change the F score by $+0.039$ and $+0.223$ points. QI changes Q by $+0.118$ with interval $[-0.076,0.388]$, and I by $-0.066$ with interval $[-0.211,0.121]$. Neither clears the dual 0.25-point requirement for H2.}
+\bi{把门控中的位置协方差固定为 $0.25I$，正常、低照、两级点云稀疏和联合五条件均差为 $-0.122$。允许单路起轨时，正常与联合两条件为 $+0.472$。条件集合不同，不能与主均差直接相减。}{Fixing gate position covariance to $0.25I$ gives $-0.122$ across clean, low light, two thinning levels and joint. Allowing single-stream births gives $+0.472$ across clean and joint. The differing condition sets prevent direct subtraction from the primary mean.}
+\sub{按规定选择的首个差异}{First discrepancy under the selection rule}
+\bi{按序列、帧和真值身份排序，联合退化的首个车辆差异是 0010 第 2 帧目标 2。轨迹 1 的门控量均为 0.76341，两组都接受了观测。QI 的观测协方差倍率为 2.24377，F 为 1。独立多边形复算得三维 IoU 分别为 0.24621、0.27845，跨过 0.25 诊断门槛。此门槛只用于逐帧诊断，不能由一个案例推算整段 HOTA。}{Sorting by sequence, frame and reference ID selects Car 2 at frame 2 of 0010 under joint degradation. Both methods accept the observation for track 1 with gate statistic 0.76341. QI scales measurement covariance by 2.24377 against 1 for F. Independent polygon calculations yield IoU 0.24621 and 0.27845 respectively, straddling the diagnostic threshold 0.25. This local match cannot determine sequence HOTA.}
+\sub{自然遮挡}{Natural occlusion}
+\bi{正常图像中，按标注遮挡 0、1、2 分层，车辆有效数为 5432、3248、1861。F 匹配 4042、1406、751，QI 匹配 3994、1380、748。QI 正常 HOTA 略高但覆盖率略低。0010 上 QI 获准视觉更新的前向新息在世界东轴一阶相关约 0.61，表明白噪声假设有局限。}{For unmodified images, visibility codes 0, 1 and 2 contain 5432, 3248 and 1861 eligible Car instances. F matches 4042, 1406 and 751, QI matches 3994, 1380 and 748. Clean HOTA and coverage move in opposite directions. On 0010, accepted QI camera innovations on the world east axis have lag-one correlation near 0.61, challenging the white-noise approximation.}
+
+\clearpage
+\sect{身份寿命与点云学习}{Identity retention and learned reliability}
+\bi{H3 使用固定融合，唯一改动是允许连续漏测 12 或 24 帧。共同事件要求中断前一帧都匹配，真值持续有效到恢复后一秒窗口结束。记录首次重获原身份的时间，以及恢复窗口内首次匹配的 ID 是否与中断前不同。首次异号包括重新起轨，之后仍有可能恢复原身份。}{H3 holds fusion fixed and varies allowable consecutive misses from 12 to 24 frames. Both methods must match before the gap and ground truth must remain valid through a one-second follow-up. We record time to the original ID and whether the first match has a different ID. The latter includes new births and can precede recovery.}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+\bi{双路中断}{Gap}&\bi{合格}{Eligible}&\bi{共同}{Common}&\bi{找回}{Recovered}&\bi{首配异号}{Other first}&\bi{延迟}{Delay (s)}\\\midrule
+0.5 s&77/78&77&67/64&11/16&0.039/0.044\\
+1.0 s&64/65&64&49/48&13/16&0.020/0.029\\
+2.0 s&57/57&57&0/42&47/13&--/0.050\\\bottomrule
+\end{tabular}
+\captionof{table}{\bi{每对值按 F/F24 排列。延迟仅统计成功者。}{F/F24 within each pair. Delay is conditional on success.}}
+\end{center}
+\bi{两秒断流共同事件超过 10 个，恢复率增加 73.68 个百分点，超过 5 个百分点的要求，首次异号减少，H3 在此条件成立。12 帧寿命必然跨不过 20 帧缺测。0010 从第 20 帧断流，目标 0 在 F24 第 40 帧恢复 ID 2，F 在第 42 帧以 ID 12 出现。较短断流时 F24 首次异号反而更多。}{The two-second gap has over ten common events. Recovery improves by 73.68 percentage points against a five-point criterion, with fewer different first IDs. This supports H3 in this condition. A 12-frame lifetime necessarily expires before 20 misses. At the outage starting at frame 20 of 0010, object 0 recovers ID 2 at frame 40 under F24. F first matches ID 12 at frame 42. Shorter outages give more different first IDs under F24.}
+\sub{候选质量与跟踪的差别}{Proposal quality versus tracking}
+\bi{几何簇按坐标排序，均匀抽取或循环补齐至 64 点，减簇均值后除以 4 m。共享层 $3\to16\to32\to32$ 后全局最大池化，接 $32\to16\to1$。正例需与同类中心相距不超过车 2 m、人 0.8 m。忽略区详见协议。训练 73093 簇，正例 8647。每种子 12 轮、3432 次更新，AdamW、批量 256、学习率 0.002，随机点序和竖轴 $\pm15^\circ$ 旋转。}{We sort geometric clusters, subsample or cycle to 64 points, subtract their mean and divide by 4 m. Shared layers $3\to16\to32\to32$ precede global max pooling and a $32\to16\to1$ head. Same-class support requires centre distance within 2 m for cars or 0.8 m for people. The protocol lists ignored regions. Training uses 73,093 clusters with 8,647 positives, 12 epochs and 3,432 steps per seed, AdamW, batch 256, learning rate 0.002, point permutations and vertical rotations within $\pm15^\circ$.}\cite{PointNet}
+\bi{完整点云共 67246 个合格候选，10726 个正例。几何 Brier 为 0.2846。种子 17、29、43 为 0.0653、0.0673、0.0666，均超过 0.01 的改善要求。但替换 QI 点云质量后，在正常、两级稀疏和联合条件中，车辆均差仅 $+0.205,+0.274,+0.229$ 点，未达 0.5。单种子硬筛选使车增加 3.414 点、人减少 9.516 点。}{Of 67,246 eligible full-scan candidates, 10,726 are positive. Geometric Brier is 0.2846. Seeds 17, 29 and 43 give 0.0653, 0.0673 and 0.0666, clearing the 0.01 reduction criterion. Replacing QI LiDAR quality across clean, both thinning levels and joint adds only $0.205,0.274,0.229$ Car points, below 0.5. Single-seed hard screening gains 3.414 for cars and loses 9.516 for people.}

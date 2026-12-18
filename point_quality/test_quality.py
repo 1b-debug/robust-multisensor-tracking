@@ -33,14 +33,18 @@ class PointChecks(unittest.TestCase):
     def test_pointsets(self):
         rng = np.random.default_rng(17)
         groups = [rng.normal(size=(n, 3)) for n in (1, 5, 63, 64, 65, 900)]
-        net = Reliability()
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(17)
+            net = Reliability()
         x = torch.from_numpy(np.stack([sample(g) for g in groups]))
         shuffled = [rng.permutation(g) for g in groups]
         np.testing.assert_array_equal(
             x.numpy(), np.stack([sample(g) for g in shuffled])
         )
         with torch.no_grad():
-            torch.testing.assert_close(net(x), net(x.flip(1)), rtol=0, atol=0)
+            # FP32 kernels may round differently across row positions. Allow
+            # about one unit-scale epsilon near zero and 8 eps otherwise.
+            torch.testing.assert_close(net(x), net(x.flip(1)), rtol=1e-6, atol=1e-7)
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "weights.npz"
                 net.export(path)

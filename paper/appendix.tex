@@ -1,0 +1,49 @@
+\clearpage
+\sect{成本、限制与下一步}{Cost, limitations and next tests}
+\bi{Windows、i7-14650HX，Python 3.11.7，CPU 单帧处理，OpenCV 两线程。测量 0010 正常 QI 共 294 帧，无检测缓存。十帧预热后用 284 帧统计，所有轨迹逐字节符合原始记录。模型和系统初始化 2175 ms，工作集峰值 185.2 MiB，处理速率 2.735 帧/秒。系统文件缓存及并行工作负载未隔离。}{Windows, i7-14650HX, Python 3.11.7, CPU batch one and two OpenCV threads. We replayed all 294 clean QI frames of 0010 without detection caching. The last 284 follow a ten-frame warm-up. Every serialized track record matched the archived output byte for byte. Setup took 2175 ms, peak working set was 185.2 MiB and throughput was 2.735 frames/s. OS file caching and concurrent workloads were uncontrolled.}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+\bi{耗时（毫秒）}{Time (ms)}&\bi{首帧}{First}&P50&P95\\\midrule
+\bi{读取}{File read}&4.21&9.00&22.26\\
+\bi{相机检测和双目}{Camera and stereo}&274.34&295.62&367.23\\
+\bi{点云}{LiDAR}&56.91&42.41&55.06\\
+\bi{位姿、跟踪、风险}{Pose, tracking, risk}&4.95&7.09&24.60\\
+\bi{总计}{Total}&340.41&360.55&454.47\\\bottomrule
+\end{tabular}
+\captionof{table}{\bi{实测端到端分位数。各阶段分位数不能相加。}{Measured end-to-end quantiles. Stage quantiles are not additive.}}
+\end{center}
+\bi{主要瓶颈在视觉路径。此实现低于数据的标称 10 Hz，未测量道路部署时延。CARLA 0.9.16 的附加试验在 Town01 每次采集 70 步。正常与第 18 步制动的前 19 次测量一致，下一步速度差 $-0.13567$ m/s。重复正常行驶的 70 帧点云摘要一致。仅雷达测距和车速进入控制，相机用于同步核对。}{The camera path dominates. Processing falls below nominal 10 Hz and does not measure on-road latency. A separate CARLA 0.9.16 check recorded 70 steps per Town01 run. The first 19 measurements agreed before a brake at step 18. Next-step speed changed by $-0.13567$ m/s. A normal repeat matched all 70 LiDAR digests. Only LiDAR range and ego speed entered control. Cameras checked synchronization.}
+\bi{单独复测原始仿真 31 帧，跳过前 5 帧后，渲染至决策 P50/P95 为 357.20/436.02 ms，其中渲染为 3.11/26.80 ms，规划为 0.20/0.25 ms。峰值 169 MiB，未计原始文件写入。}{In a separate 31-frame sensor simulation, after five warm-up frames the render-to-decision P50/P95 was 357.20/436.02 ms. Rendering took 3.11/26.80 ms and planning 0.20/0.25 ms. Peak memory was 169 MiB, excluding raw file writes from timing.}
+\sub{结论与可反驳的后续问题}{Conclusion and falsifiable next tests}
+\bi{总体鲁棒性和间距收益均未达到预设标准。身份保留期应与缺测长度一起考察。下一步应在未使用的序列上预先分离尺寸误差与中心误差，并比较门控前的残差分布。闭环应单独验证连续时间横向穿越检测能否修复并线碰撞，同时约束误刹与 jerk。当前序列已用于评估，不能再作这些修改的独立检验。}{General robustness and clearance gains miss their criteria. Identity retention depends on gap length. Future work should separate dimension and centre errors prospectively on unused sequences and compare pre-gate residual distributions. A separate control study should test whether continuous lateral crossing checks prevent the merge collision while bounding unnecessary braking and jerk. These sequences are now evaluation history and cannot independently test those changes.}
+\bi{当前适合作为可复现实验报告。投稿前仍需更广的独立数据、近期强基线和跨场景反馈实验。}{The current contribution is an experimental report. A research submission would need broader independent data, stronger recent baselines and feedback tests across additional scenarios.}
+
+\clearpage
+\appendix
+\sect{复现和证据索引}{Reproduction and evidence index}
+\bi{在独立工作区按仓库 README 安装依赖。下列命令从项目根运行，输出目录须为新目录。第一组不依赖受限数据。后两条从公开表格重算正文数字与图。}{Follow the repository README in an isolated workspace. Run from the repository root with fresh output paths. The first group needs no restricted data. The final two commands reconstruct the reported aggregates and figures from public tables.}
+\begin{verbatim}
+python components.py --fetch
+python -m pytest -q
+python -m simulation audit runs/audit
+python -m simulation.verify runs/audit
+python paper/recompute.py
+python paper/figures.py
+\end{verbatim}
+\bi{数据源和许可见 \src{LICENSE.md}。完整数据命令见 \src{docs/reproduce.md}。原始感知重放要取得 KITTI Tracking 数据、标定、位姿、预注册历史 ONNX 和本地 C++ 库。未分发第三方权重和原始传感器记录。重训练的新权重需独立版本，不能声称逐字节重现。}{See \src{LICENSE.md} for data sources and rights and \src{docs/reproduce.md} for full commands. Sensor replay requires licensed KITTI Tracking inputs, calibration, poses, the registered historical ONNX and a local C++ build. Third-party weights and raw sensor records are excluded. Retrained weights require a separate version and cannot establish byte-identical reproduction.}
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+\bi{证据}{Evidence}&\bi{仓库相对路径}{Repository path}\\\midrule
+H1--H3 & \src{docs/tracking-v1.md}\\
+\bi{划分与阈值}{Split and thresholds}&\src{configs/split.json}, \src{configs/tracking-v1.json}\\
+\bi{跟踪表}{Tracking table}&\src{results/tracking-v1/tracking.csv}\\
+\bi{配对统计}{Paired estimates}&\src{results/tracking-v1/summary.json}\\
+\bi{分层与耗时}{Strata and cost}&\src{results/tracking-v1/strata.json}, \src{benchmark.json}$^*$\\
+\bi{点云}{Point sets}&\src{point\_quality/protocol.md}, \src{point.json}$^*$\\
+H4 & \src{simulation/protocol.md}, \src{results/h4-v1/}\\
+CARLA & \src{carla\_probe/results.json}\\\bottomrule
+\end{tabular}\end{center}
+{\small $^*$ \bi{同在}{In} \src{results/tracking-v1/}.}\par
+\bi{H1--H3 运行版本 \src{f60baff}，H4 为 \src{b6116df}，计时列修正为 \src{4a449a5}。第四位小数后的误差以原表为准。}{H1--H3 used \src{f60baff}, H4 used \src{b6116df} and a timing-column correction used \src{4a449a5}. Full precision is retained in the tables.}
+\sub{贡献和来源}{Contributions and sources}
+\bi{1b-debug 指定研究方向与验收条件。Codex 在本机实现、运行、审查并起草材料。各模块和既有成果见 \src{CONTRIBUTIONS.md}。KITTI 数据归原作者，遵循其非商业条款。}{1b-debug set the research direction and acceptance criteria. Codex implemented, executed, reviewed and drafted materials on the local machine. See \src{CONTRIBUTIONS.md} for prior work and modules. KITTI remains subject to its authors' noncommercial terms.}\cite{KITTI,Raw}
