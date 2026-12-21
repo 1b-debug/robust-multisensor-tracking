@@ -1,48 +1,47 @@
-# H4 · Closed-loop transfer / 闭环控制检验
+# H4 · 闭环控制检验
 
-**Scope / 范围**
+**范围**
 
-Both F and QI use the default single-sensor birth policy in this simulation. With only one scripted actor and no background clusters this isolates covariance adaptation. The KITTI development policy requiring agreement at birth tackles background clutter and is a separate factor. Do not attribute between-domain differences to covariance alone.
-One scripted car and one ego vehicle on a straight road in a synchronous kinematic simulation. The question is whether replacing fixed fusion F with QI increases clearance while preserving completion and passage time. Offline tracking scores and this experiment are separate endpoints. With two scripts, any conclusion is conditional on these scripts. These results cannot establish real-world safety, sensor realism or deployment latency.
+本页为历史冻结协议 b6116df 的中文说明，原始哈希以对应提交为准。自车与一辆脚本车在同步直道仿真交互。无背景簇，F、QI 均允许单路起轨，KITTI 双路起轨另有抑制杂波作用，不能将跨域差异仅归于协方差。
 
 正式比较只使用带误差模型的框级观测。原始双目和点云路径单独验证检测、控制与反馈是否实际接通。两者的指标分表。离线精度与闭环间距分别检验。只有两类脚本，不能推断实车安全性或总体显著性。
 
-## Before opening the matrix / 冻结
+## 冻结
 
-Freeze this file and the five sibling repository revisions in a signed-off SHA-256 manifest before running the matrix once. Use a new output path for every attempt. No training, model selection or post-hoc threshold adjustment. Development used seed 700, a box pilot (a 12 s horizon censored a merge while following a slower car), a raw distance probe and intervention audits. The horizon is now 15 s to allow the lead car to clear the goal. Retain all failures. On an implementation error retain the invalid attempt, document scope, freeze a correction and repeat all affected pairs as re-evaluations. Estimated CPU costs are under five minutes and 200 MiB for the box matrix, plus roughly 0.4 s per raw frame in the pilot and under 250 MiB for private audit arrays. No GPU.
+五库版本与协议按 SHA-256 冻结。每次新建输出，禁训练、选模与事后调阈。12 s 预实验截断跟随慢车的并线过程，延长至 15 s。开发另做原始距离与干预测试。实现错误保留原尝试，说明影响，冻结修正并重评受影响的全部配对。原预算为 CPU 框级不足 5 分钟及 200 MiB，原始路径约 0.4 s/帧，私有数组不足 250 MiB，无 GPU。
 
 开发用种子 700。正式运行前固定跨库版本和协议哈希，仅运行一次 78 格矩阵，保留全部失败。原始路径使用训练纹理及已经训练的模型，属于开发验证。对协议和代码的修订须记载，不能依结果改阈值。
 
-## Intervention and control / 控制与干预
+## 控制与干预
 
-- Physics step 0.1 s. Rear axle initially at (0, 0), heading 0, speed 10 m/s. World x forward, y left, z up. Sensor pose known exactly. Capture, delivery and command occur together in simulated time. Speed integrates clipped acceleration [−6, 2.5] m/s² and is clamped to [0, 12] m/s. The next pose uses the bicycle model with mean interval speed, 2.7 m wheelbase, pure pursuit and steering limit ±0.45 rad. Stop at first contact, rear axle x ≥ 57 m, or 15 s. Terminal rows have no integration.
-- Brake starts 20 m ahead moving at 7 m/s, decelerates at 4 m/s² from 1 to 2.5 s, holds 1 m/s until 4 s and recovers to 7 m/s by 7 s. Merge starts at (17, 14), moves at (4, −4) m/s until the centerline at 3.5 s and continues straight. Other traffic never reacts to ego. Merge is a lateral translation with constant heading. No turning or articulated actors.
-- A confirmed track with a valid 1 s forecast enters the risk set if ahead with present or predicted lateral position within 1.95 m of the centerline. The smallest target speed wins. Target = clip(predicted forward displacement over 1 s + 0.65 × (estimated bumper gap − 2 − 0.9 × ego speed), 0, 10). When no valid forecast is available, use 6 m/s. If valid tracks exist but none threaten the route, use 10 m/s. Predicted lateral position and gap also shift two path points away by at most 0.3 m. Acceleration gain 1.6 s⁻¹.
-- Audit brake/F/normal/700 for frames 0–30. Compare ordinary control to a single acceleration override +2.5 m/s² at frame 16. Require identical prefix, identical external actor, changed applied control and at least one later frame with changes in ego state, relative position, observations, raw array hashes when applicable and acceleration command. For the negative control keep the override but feed the reference relative positions to sensing. It must fail this check. Require both camera and LiDAR observations supporting confirmed tracks chosen by the planner on the reference path.
+- 步长 0.1 s。后轴初始 (0,0)，航向 0，速度 10 m/s。x 前、y 左、z 上。传感器位姿精确，采集、接收与控制同步。加速度限 [−6,2.5] m/s²，速度限 [0,12] m/s。自行车模型用区间平均速度，轴距 2.7 m，纯追踪转角限 ±0.45 rad。接触、后轴 x ≥57 m 或 15 s 终止，末帧不积分。
+- 制动组前车初距 20 m、7 m/s，1 至 2.5 s 以 4 m/s² 减速，保持 1 m/s 至 4 s，7 s 恢复 7 m/s。并线组从 (17,14) 以 (4,−4) m/s 平移，3.5 s 到中心线后直行。外车定航向，不响应自车。
+- 前方已确认且有 1 s 预测的轨迹，当前或预测横向距中心 ≤1.95 m 才计风险。取最小目标速度 clip(1 s 前向位移预测 + 0.65 × (保险杠间距估计 − 2 − 0.9 × 自车速度), 0, 10)。无预测取 6，有轨迹无风险取 10 m/s。预测横向位置与间距使两路径点避让至多 0.3 m。加速增益 1.6 s⁻¹。
+- 审计 brake/F/normal/700 的 0–30 帧。第 16 帧加速度覆盖为 +2.5 m/s²。前缀与外车一致、施加量改变，随后至少一帧自车状态、相对位置、观测、适用时原始摘要与加速度指令变化。负控喂入参考相对位置，须检出断开。参考路径规划所选确认轨迹须有双路支持。
 
 逐帧记录自车、外车、相对位置、传感器输出、融合更新、预测、风险、路径、速度与实际执行量。第 16 帧插入一次加速。负控只切断自车运动对下一帧传感器的影响。检查必须能识别这次断开。无可用预测时目标速度退至 6 m/s，仍有碰撞风险。
 
-## Sensor paths / 观测层级
+## 观测层级
 
-- **Matrix**. Seeds 101, 202, 303 per scene. O uses exact current position and velocity of the simulated actor and constant velocity extrapolation without reading its future. O has one nominal cell per seed and scene. V, F, QI each have normal, outage, occlusion and joint. Six blocks of thirteen runs. V only consumes simulated camera estimates. F and QI use both sensors. This is a simulated box experiment, with no image detector in these cells.
-- A center must be within 2.5–65 m depth and satisfy |460x/z| < 320. Seed, frame and stream address separate Gaussian draws shared across methods. Camera standard deviations in right/down/forward metres are (0.28, 0.15, 0.4 + 0.0015z²), LiDAR (0.18, 0.10, 0.35). Fixed class priors 4.2 × 1.8 × 1.5 m and boxes projected from the noisy center. Neither true actor dimensions, ID nor future trajectory are passed to fusion. Nominal per-stream dropout 3%. Quality is a noisy score clipped to [0.01, 0.99] with mean parameter 0.86 and SD 0.13.
-- **Outage** removes LiDAR on [1.4, 2.9) s, **occlusion** masks both streams on [1.4, 2.4) s. **Joint** on [1, 4) s raises dropout to 35%, doubles camera and triples LiDAR standard deviations, and lowers the score mean parameter to 0.28. No outage flags or schedule enter the estimator. Score correlation with noise is imposed by design and may favor QI. Random numbers are shared. Measurements must diverge once ego motions diverge.
-- **Raw development check**. Brake and merge QI/normal/700 plus the F audit. A vertical rear billboard uses BGR training crop KITTI Tracking 0003/000050.png, rows 169:303 and columns 640:820. Left/right pinholes 640×320, focal 460 px, baseline 0.54 m, height 1.73 m. Rear surface depth equals center depth minus 2 m. A range-dependent return grid with 0.012 m Cartesian noise samples the same rear surface. Geometry is approximate, with no ray-traced scene, realistic background, distractors or occluding traffic. One texture selected on development data has known missed detections. Do not distribute the source image or derived arrays.
-- The COCO sibling Detector at input 640, model SHA-256 `68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1`, processes left images. StereoSGBM estimates depth. The independent LiDAR detector consumes only points and calibration. The reference audit saves all three input arrays locally and checks SHA-256 against trajectory records. Raw brightness and thinning switches are outside this comparison. Timing includes array serialization in raw audits. Each run reports first frame and P50/P95 after excluding the first five frames, for sensing through tracking and for planning. These exclude model initialization, vehicle integration and the evaluator.
+- 各脚本用 101、202、303。O 只用当前精确位置、速度匀速外推，仅正常组。V 仅相机，F 与 QI 用双路，各有正常、中断、遮挡、联合四组，共 6 × 13 格，不调用图像检测器。
+- 深度 2.5–65 m 且 |460x/z| < 320。按种子、帧及通道共享高斯抽样。相机右下前标准差 (0.28,0.15,0.4+0.0015z²) 米，雷达 (0.18,0.10,0.35) 米。投影噪声中心，先验框 4.2 × 1.8 × 1.5 m，不传真尺寸、身份与未来。单路丢失率 3%，质量均值参数 0.86、标准差 0.13，截到 [0.01,0.99]。
+- 中断在 [1.4,2.9) s 移除雷达，遮挡在 [1.4,2.4) s 屏蔽双路，联合在 [1,4) s 丢失率 35%，相机标准差翻倍、雷达三倍、质量均值参数 0.28。估计器不知道日程，质量相关性人为设定，可能利于 QI。自车运动分歧后量测也应不同。
+- 原始开发测两脚本 QI/正常/700 及 F 审计。KITTI Tracking 0003/000050.png 行 169:303 列 640:820 作后面板 BGR 纹理。双目 640×320，焦距 460 px，基线 0.54 m，高 1.73 m。后表面深度取中心减 2 m，以距离相关网格加 0.012 m 笛卡尔噪声采样。无光追、背景干扰与遮挡车。禁分发图片及衍生数组。
+- 左图检测输入 640，模型 SHA-256 为 68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1，StereoSGBM 估深。雷达只用点与标定。三个数组在本地核验轨迹摘要。亮度与抽稀开关不参与。原始审计计入序列化。分感知至跟踪和规划报首帧及去掉前五帧的 P50/P95，排除初始化、积分、评测。
 
 框级使用按种子、帧号和传感器确定的随机流。原始路径用固定训练图裁剪投影双目图像，近似采样目标后表面点云。检测、双目估深和点云聚类走实际实现。画面简单，单一纹理会随距离漏检，不能代表真实场景。仿真采用零延迟同步时钟，运行耗时另记。
 
-## Endpoints and reporting / 统计口径
+## 统计口径
 
-At 10 Hz evaluate signed separating-axis clearance between an ego rectangle 4.30 × 1.84 m centered 1.35 m ahead of its rear axle and a 4.00 × 1.84 m actor. The greatest separating projection is a conservative distance proxy, negative in penetration. Contact within 1e−9 m counts as collision. There is no continuous collision check. TTC is the longitudinal gap divided by closing speed when lateral projections overlap, gap is nonnegative and closing speed exceeds 1e−6 m/s. Otherwise TTC is missing. Record minimum valid value and count, completion, timeout, time below 0.2 m/s, lateral RMSE, time to goal, acceleration and finite-difference jerk RMS. CV versus hold-position ADE/FDE uses planar distances to the single actor for planner-selected tracks, with 0.5, 1 and 2 s of observed follow-up. Report eligible and used origins, avoiding right censoring and missing-track imputation.
+10 Hz 分离轴法。自车 4.30 × 1.84 m，中心在后轴前 1.35 m，外车 4.00 × 1.84 m。最大分离投影近似间距，负为重叠，≤1e−9 m 为碰撞，无连续检测。横向投影重叠、纵向间距非负且接近速度 >1e−6 m/s 时，TTC 为纵距除以接近速度，否则缺失。记最小有效值与数目、完成、超时、低于 0.2 m/s 时长、横向均方根误差、到达时间、加速度与差分加加速度均方根。所选轨迹在后续 0.5、1、2 s 对比匀速与位置保持的平面 ADE/FDE，注明合格及实际起点数。
 
-Primary contrast = arithmetic mean of 18 paired QI minus F run-minimum clearances over degraded cells. Require ≥ +0.25 m (about one camera lateral SD), nominal six-pair mean ≥ −0.25 m, and separately in each group no more collisions or timeouts, at least one common completion and mean delay on common completions ≤ 0.5 s (five ticks). Report every pair and all non-completions, plus nominal O/V controls. Independent scripts n = 2, so no bootstrap interval or significance claim. Illustrate the first failed run in fixed loop order, else the smallest degraded paired clearance change, ties in loop order. A failed threshold is a negative result. No controller tuning after opening results.
+只有两脚本，不算重采样区间或显著性。列正常 O/V。按循环顺序取首次失败，否则取退化间距差最小者，同值取首个。未过门槛视为负结果，不再调控制器。
 
 主对照是 18 个退化配对的最小间距均值差 QI−F。要求改善至少 0.25 m，正常场景平均损失不超过 0.25 m。两组分别检查碰撞数、超时数不增加，共同完成样本至少一对且平均通行延迟不超过 0.5 s。列出所有配对和失败，不把相邻帧、重复种子或理想感知重复当独立行程。
 
-## Commands / 复现
+## 复现
 
-Use the five sibling repository folders with the frozen Python environment. From the flagship root, substitute private paths for MODEL and TEXTURE. All destinations must be new.
+五库采用冻结环境，在融合仓库根替换 MODEL 和 TEXTURE，输出必须新建。
 
 ```text
 python -m pytest -q simulation/test_loop.py
@@ -55,4 +54,4 @@ python -m simulation.verify outputs/raw-audit
 python -m simulation.verify outputs/matrix
 ```
 
-Run the verifier on each output folder. Read results.json per run and the verifier output for paired comparisons. The .jsonl.gz files are sequential frame records. The verifier checks saved trajectories, sensor arrays in raw audits, control, dynamics, geometry and recomputed metrics. It does not independently reimplement either sensor detector.
+逐目录验证。results.json 记录单次结果，验证输出用于配对。逐帧文件为 .jsonl.gz。校验轨迹、原始审计数组、控制、动力学、几何与复算指标，不独立重写检测器。

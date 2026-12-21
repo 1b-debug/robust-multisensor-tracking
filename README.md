@@ -1,6 +1,8 @@
 # 传感器退化下的多模态融合、三维跟踪与驾驶控制
 
-[English](README.en.md) · [离线回放](talk/replay.html) · [中文论文](paper/zh.pdf) · [研究汇报](talk/research.pdf) · [实测表](results/tracking-v1/tracking.csv) · [复现](docs/reproduce.md)
+[版本记录与附件校验](CHANGELOG.md)
+
+[视频演示](talk/fusion.mp4) · [复核报告](docs/report.md) · [离线回放](talk/replay.html) · [技术报告 PDF](paper/zh.pdf) · [研究汇报](talk/research.pdf) · [实测表](results/tracking-v1/tracking.csv) · [复现](docs/reproduce.md)
 
 **光线变暗或点云变稀时，降低可疑观测的权重能否让车辆轨迹更稳定？** 在 KITTI Tracking 的 7 个留出序列上，自适应融合 QI 比固定融合 F 的内部三维 HOTA 平均高 **0.157 点**。只有 3 个序列改善，95% 地理块重采样区间为 [−0.204, +0.436]。结果未达到预注册的 +0.5 点门槛。
 
@@ -30,6 +32,10 @@ $$
 
 [预注册与停止规则](docs/tracking-v1.md) · [逐序列和区间](results/tracking-v1/summary.json) · [点云训练](point_quality/README.md) · [候选指标](results/tracking-v1/point.json) · [闭环 78 次运行](results/h4-v1/README.md) · [CARLA 反馈复查](carla_probe/README.md)
 
+## 用公开表格验证结果
+
+在仓库根目录用 Python 3.11 运行 `python review.py`，只需标准库。检查 1,470 行跟踪表、77 个主比较配对、24 个闭环配对和 32 帧离线回放。应看到 +0.157 点与 +0.00329 m。逐序列贡献、图表来源和失败原因见[复核报告](docs/report.md)。
+
 ## 本机运行
 
 在独立父目录下检出本仓库，使用 Windows x64、Git 和 uv。命令会在同级目录检出 4 个固定版本组件。无需 KITTI 或模型即可运行框级制动演示。每次选择未占用的输出目录。离线回放请下载 HTML 后用浏览器打开。
@@ -48,4 +54,4 @@ uv pip install -r requirements.txt
 
 KITTI 有标注序列按 9 / 5 / 7 划分。训练、开发、评估按[序列与地理块](docs/coordinates.md)隔离，未核实 Raw 行程。行人仅 5 个评估序列非空。二维使用 TrackEval 的 KITTI 口径，三维保留二维可见性筛选，仅用于本地研究。真实序列只离线回放。闭环采用两个脚本，框级正式实验与原始双目、点云反馈测试分别报告。单机无检测缓存的 294 帧 CPU 测试预热后约 2.74 帧/秒，未达到 10 Hz 的标称频率。[计时范围与分位数](results/tracking-v1/benchmark.json)
 
-参考 AB3DMOT、PointNet 和 HOTA 等[研究工作](paper/portfolio.bib)。1b-debug 选定研究方向和验收范围。Codex 承担实现、实验、核验和材料撰写。[分工与版本](CONTRIBUTIONS.md) · [许可与素材来源](LICENSE.md)
+参考 AB3DMOT、PointNet 和 HOTA 等[研究工作](paper/portfolio.bib)。[版本与实验来源](CONTRIBUTIONS.md) · [许可与素材来源](LICENSE.md)

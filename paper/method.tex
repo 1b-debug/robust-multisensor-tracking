@@ -1,36 +1,36 @@
 \clearpage
-\sect{有界协方差更新}{Bounded covariance updates}
-\bi{对每条轨迹的每个传感器分别保存最近八次获准更新的归一化新息。令 $e=z-H\hat x^-$，$\nu=e^\top S^{-1}e$。时刻 $t$ 仅使用此前的 $n\le8$ 个值。}{Each track keeps the last eight accepted normalized innovations per sensor. Write $e=z-H\hat x^-$ and $\nu=e^\top S^{-1}e$. Only the previous $n\le8$ entries inform the current update.}
+\sect{有界协方差更新}
+对每条轨迹的每个传感器分别保存最近八次获准更新的归一化新息。令 $e=z-H\hat x^-$，$\nu=e^\top S^{-1}e$。时刻 $t$ 仅使用此前的 $n\le8$ 个值。
 \begin{align}
  a_Q&=1+3(1-q)^2,&a_I&=\frac{2+\sum_{j<t}\min(\nu_j/3,6)}{2+n},\\
  R&=\mathrm{clip}(a_Qa_I,0.5,8) R_s^0,&S&=HP^-H^\top+R,\\
  K&=P^-H^\top S^{-1}, &\hat x&=\hat x^-+Ke,\\
  P&=(I-KH)P^-(I-KH)^\top+KRK^\top.&&
 \end{align}
-\bi{在最小化 $\mathrm{tr}(P)$ 时，对 $K$ 求导得 $KS=P^-H^\top$。实现解线性方程，保留 Joseph 形式以减轻舍入误差。F 将两因子固定为 1，Q 和 I 分别仅启用一项。QI 启用两项。质量降低会放大噪声，但新息偏小可抵消部分放大。}{Differentiating $\mathrm{tr}(P)$ with respect to $K$ gives $KS=P^-H^\top$. Linear solves and the Joseph form limit roundoff. F fixes both factors at one. Q and I activate one factor each and QI activates both. Small past innovations can offset the inflation caused by poor quality.}
-\sub{每帧伪代码}{Per-frame procedure}
+在最小化 $\mathrm{tr}(P)$ 时，对 $K$ 求导得 $KS=P^-H^\top$。实现解线性方程，保留 Joseph 形式以减轻舍入误差。F 将两因子固定为 1，Q 和 I 分别仅启用一项。QI 启用两项。质量降低会放大噪声，但新息偏小可抵消部分放大。
+\sub{每帧伪代码}
 \begin{enumerate}
-\item \bi{用截至当前帧的位姿，把两路中心变到世界系，预测存活轨迹。}{Transform centres with the current pose and predict active tracks.}
-\item \bi{同类双路按像素 IoU $>0.03$、距离 $d\le r=1.8+0.12z_c$ 配对，最小化 $d/r+1-\mathrm{IoU}$。保留单路候选。}{Pair equal classes at image IoU $>0.03$ and distance $d\le r=1.8+0.12z_c$ for camera depth $z_c$. Minimize $d/r+1-\mathrm{IoU}$. Retain singletons.}
-\item \bi{按同类中心距除以 $2.5+0.35m$ 指派，$m$ 为连续漏测帧数，代价上限 1。组合以雷达为首。}{Assign same-class groups by centre distance divided by $2.5+0.35m$ for $m$ consecutive misses, capped at unit cost. LiDAR leads paired groups.}
-\item \bi{先雷达后视觉。用 $HP^-H^\top+R_s^0$ 的平方马氏距离门控，上限 16.27。通过后才校正并记录 $\nu$。}{Process LiDAR before camera. Gate squared Mahalanobis distance with $HP^-H^\top+R_s^0$ at 16.27. Correct and log $\nu$ only on acceptance.}
-\item \bi{融合组以未使用的双路配对起轨，初速度零、速度方差 25、位置协方差 $R_s^0$。命中门槛为 2，超过 12 次漏测删除。}{Start fused tracks from unused pairs with zero velocity, velocity variance 25 and position covariance $R_s^0$. Require two hits and delete after more than 12 misses.}
+\item 用截至当前帧的位姿，把两路中心变到世界系，预测存活轨迹。
+\item 同类双路按像素 IoU $>0.03$、距离 $d\le r=1.8+0.12z_c$ 配对，最小化 $d/r+1-\mathrm{IoU}$。保留单路候选。
+\item 按同类中心距除以 $2.5+0.35m$ 指派，$m$ 为连续漏测帧数，代价上限 1。组合以雷达为首。
+\item 先雷达后视觉。用 $HP^-H^\top+R_s^0$ 的平方马氏距离门控，上限 16.27。通过后才校正并记录 $\nu$。
+\item 融合组以未使用的双路配对起轨，初速度零、速度方差 25、位置协方差 $R_s^0$。命中门槛为 2，超过 12 次漏测删除。
 \end{enumerate}
-\bi{两次指派的稠密最坏代价为 $O(k^3)$，存储 $O(k^2)$，$k$ 是任一侧最大规模。固定维度的单次更新为常数开销。若门控拒绝系统性偏差，历史可能偏向容易匹配的观测。}{For maximum side size $k$, dense assignment costs $O(k^3)$ time and $O(k^2)$ space. Fixed-size corrections cost constant time. Rejection can censor systematic errors and bias the history towards easy matches.}
+两次指派的稠密最坏代价为 $O(k^3)$，存储 $O(k^2)$，$k$ 是任一侧最大规模。固定维度的单次更新为常数开销。若门控拒绝系统性偏差，历史可能偏向容易匹配的观测。
 
 \clearpage
-\sect{评估设计与冻结}{Evaluation design and registration}
-\bi{使用 KITTI Tracking 标注训练部分。按完整序列划分，GPS 邻近区段留在同一侧。没有核实 Raw 行程编号。时间是帧号除以 10，无法评价采集抖动。所有分区事先核对完整性、位姿和标签统计，正式序列未用于此工作流的拟合或阈值选择。}{We split the labelled training portion of KITTI Tracking by complete sequences, grouping nearby GPS segments. Raw drive identifiers were unavailable. Nominal time is frame index divided by ten, which cannot quantify acquisition jitter. Integrity, poses and label counts were inspected across splits. This workflow excluded evaluation sequences from fitting and threshold selection.}
+\sect{评估设计与冻结}
+使用 KITTI Tracking 标注训练部分。按完整序列划分，GPS 邻近区段留在同一侧。没有核实 Raw 行程编号。时间是帧号除以 10，无法评价采集抖动。所有分区事先核对完整性、位姿和标签统计，正式序列未用于此工作流的拟合或阈值选择。
 \begin{center}\small
 \begin{tabular}{llr}\toprule
-\bi{用途}{Role}&\bi{序列}{Sequences}&\bi{帧数}{Frames}\\\midrule
-\bi{训练}{Training}&0001--0009&3698\\
-\bi{开发}{Development}&0000, 0014--0017&990\\
-\bi{评估}{Evaluation}&0010--0013, 0018--0020&3320\\\bottomrule
+用途&序列&帧数\\\midrule
+训练&0001--0009&3698\\
+开发&0000, 0014--0017&990\\
+评估&0010--0013, 0018--0020&3320\\\bottomrule
 \end{tabular}\end{center}
-\bi{0001 第 177--180 帧没有激光扫描。训练时按缺失处理。历史视觉模型使用 2400 幅 COCO 训练图和 500 幅开发图，种子 2026。未发现 KITTI 预训练，未穷尽跨库图像重合。官方预训练对照单独报告。}{Sequence 0001 lacks scans 177--180, handled as missing. The historical vision model used 2,400 COCO training and 500 development images with seed 2026. We found no KITTI pretraining. Cross-dataset image duplication was not exhaustively excluded. The official pretrained comparator is reported separately.}
-\sub{干预和共享输入}{Interventions and shared inputs}
-\bi{曝光乘 0.25，点云保留 50\% 或 25\%，联合为低照加 25\%。遮挡时双目中央 20\% 宽度、高度约 1/3 到 9/10 置零十帧。每路分别断流 5、10、20 帧，双路另做同样三项。窗口从第 20 帧起每隔 60 帧设置，留足恢复观察期。种子 731 按序列、帧和模态生成嵌套掩码。原始扰动后重新检测，同一输入跨方法复用。断流时禁止投递对应观测。}{Exposure is scaled to 0.25. Point retention is 50\% or 25\%, with joint degradation combining low light and 25\%. A central strip covering 20\% of image width and roughly 1/3 to 9/10 of height is blacked out in both views for ten frames. Each stream separately drops for 5, 10 or 20 frames. Three simultaneous outages are additional. Windows start at frame 20 every 60 frames with complete follow-up. Seed 731 addresses nested masks by sequence, frame and modality. Detection is repeated after raw perturbation. Methods share inputs. Outages suppress delivery.}
-\sub{统计单位}{Statistical unit}
-\bi{2026 年 12 月 17 日 16:22:03（UTC+8）冻结 H1--H3。每序列 105 格。H1 先在序列内平均 11 个退化条件的车辆三维 HOTA 配对差，再等权平均七段。五块为 10、11+12、13、18+19、20。种子 31415 有放回抽五块共一万次，保留重复序列，以 2.5 和 97.5 百分位构成区间。}{H1--H3 were frozen on 17 December 2026 at 16:22:03 UTC+8. Each sequence has 105 cells. H1 averages paired Car 3D HOTA changes over eleven degradations within each sequence, then weights seven sequences equally. Blocks are 10, 11+12, 13, 18+19 and 20. Seed 31415 draws five blocks with replacement 10,000 times, retaining repeated sequences. Intervals use percentiles 2.5 and 97.5.}
-\bi{H1 需均差至少 0.5 点、区间下界大于零、严格多数改善、正常均差至少 $-0.5$ 点。其余为探索性分析。仅执行一轮冻结评估，失败不触发调参。}{H1 requires at least 0.5 points, a positive lower bound, a strict majority improving and a clean change of at least $-0.5$. Other contrasts are exploratory. One frozen evaluation was permitted with no retuning on failure.}
+0001 第 177--180 帧没有激光扫描。训练时按缺失处理。历史视觉模型使用 2400 幅 COCO 训练图和 500 幅开发图，种子 2026。未发现 KITTI 预训练，未穷尽跨库图像重合。官方预训练对照单独报告。
+\sub{干预和共享输入}
+曝光乘 0.25，点云保留 50\% 或 25\%，联合为低照加 25\%。遮挡时双目中央 20\% 宽度、高度约 1/3 到 9/10 置零十帧。每路分别断流 5、10、20 帧，双路另做同样三项。窗口从第 20 帧起每隔 60 帧设置，留足恢复观察期。种子 731 按序列、帧和模态生成嵌套掩码。原始扰动后重新检测，同一输入跨方法复用。断流时禁止投递对应观测。
+\sub{统计单位}
+2026 年 12 月 17 日 16:22:03（UTC+8）冻结 H1--H3。每序列 105 格。H1 先在序列内平均 11 个退化条件的车辆三维 HOTA 配对差，再等权平均七段。五块为 10、11+12、13、18+19、20。种子 31415 有放回抽五块共一万次，保留重复序列，以 2.5 和 97.5 百分位构成区间。
+H1 需均差至少 0.5 点、区间下界大于零、严格多数改善、正常均差至少 $-0.5$ 点。其余为探索性分析。仅执行一轮冻结评估，失败不触发调参。

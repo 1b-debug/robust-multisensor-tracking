@@ -5,17 +5,9 @@
 \usepackage{hyperref}
 \definecolor{ink}{HTML}{192F45}
 \definecolor{sea}{HTML}{00736D}
-\ifdefined\chineseversion
-\newcommand{\bi}[2]{#1}
-\else
-\newcommand{\bi}[2]{#2}
-\renewcommand{\figurename}{Figure}
-\renewcommand{\tablename}{Table}
-\renewcommand{\refname}{References}
-\fi
-\hypersetup{pdfauthor={1b-debug},pdftitle={Adaptive measurement noise in stereo and LiDAR tracking},colorlinks=true,allcolors=sea}
-\newcommand{\sect}[2]{\section{\texorpdfstring{\color{ink}\bi{#1}{#2}}{\bi{#1}{#2}}}}
-\newcommand{\sub}[2]{\par\medskip{\color{sea}\sffamily\bfseries\bi{#1}{#2}}\par}
+\hypersetup{pdfauthor={1b-debug},pdftitle={双目与激光雷达跟踪中的观测噪声调节},colorlinks=true,allcolors=sea}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\sub}[1]{\par\medskip{\color{sea}\sffamily\bfseries#1}\par}
 \newcommand{\src}[1]{\texttt{\small #1}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
@@ -25,46 +17,44 @@
 \setlist{nosep,leftmargin=*}
 \captionsetup{font=small,labelfont=bf,skip=6pt,hypcap=false}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}1b-debug\quad / \quad SENSOR FUSION}
-\fancyhead[R]{\small\sffamily\color{ink}3D TRACKING\quad / \quad FEEDBACK}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}TECHNICAL REPORT\quad 17 DEC 2026\quad / \quad\bi{中文}{ENGLISH}}
+\fancyhead[L]{\small\sffamily\color{sea}1b-debug\quad / \quad 传感器融合}
+\fancyhead[R]{\small\sffamily\color{ink}三维跟踪\quad / \quad 闭环控制}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}技术报告\quad 实验冻结于 2026 年 12 月 17 日\quad / \quad 中文}
 \fancyfoot[R]{\sffamily\thepage}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \color{ink}
-{\color{sea}\sffamily\bfseries\small\bi{实验研究报告}{EXPERIMENTAL STUDY}\quad / \quad 01}\par
-{\LARGE\bfseries\bi{相机与激光雷达退化时，调整观测噪声能否改善三维跟踪？}{Does adaptive measurement noise improve 3D tracking under camera and LiDAR degradation?}\par}
-{\sffamily 1b-debug\quad\textbar\quad\bi{机器人工程 · 感知与控制}{Robotics engineering · perception and control}}\par
-\sub{摘要}{Abstract}
-\bi{在 KITTI Tracking 七个留出序列的 11 种退化条件下，按观测质量和历史新息调整观测协方差，相比固定融合使车辆内部三维 HOTA 平均改变 $+0.157$ 点。五个地理块配对重采样的 95\% 区间为 $[-0.204,0.436]$，仅三个序列改善。延长轨迹保留期使两秒断流后原身份恢复从 0/57 升至 42/57，较短断流下恢复反而减少。两类反馈仿真的 18 个退化配对中，最小间距均差仅 $+0.00329$ m。证据支持特定断流条件下的寿命调整，未支持广泛的跟踪或控制收益。}{Across eleven degradations on seven held-out KITTI Tracking sequences, scaling measurement covariance by quality and past innovations changed internal Car 3D HOTA by $+0.157$ points relative to fixed fusion. A paired bootstrap over five geographical blocks gave a 95\% interval of $[-0.204,0.436]$. Only three sequences improved. Extending retention increased original-ID recovery from 0/57 to 42/57 after two-second outages, yet reduced recovery at shorter gaps. Across 18 degraded pairs from two feedback scripts, mean minimum clearance changed by only $+0.00329$ m. The evidence supports a gap-specific lifetime choice and leaves general tracking and control benefits unsubstantiated.}
+{\color{sea}\sffamily\bfseries\small 实验研究报告\quad / \quad 01}\par
+{\LARGE\bfseries 相机与激光雷达退化时，调整观测噪声能否改善三维跟踪？\par}
+{\sffamily 1b-debug\quad\textbar\quad 机器人工程 · 感知与控制}\par
+\sub{摘要}
+在 KITTI Tracking 七个留出序列的 11 种退化条件下，按观测质量和历史新息调整观测协方差，相比固定融合使车辆内部三维 HOTA 平均改变 $+0.157$ 点。五个地理块配对重采样的 95\% 区间为 $[-0.204,0.436]$，仅三个序列改善。延长轨迹保留期使两秒断流后原身份恢复从 0/57 升至 42/57，较短断流下恢复反而减少。两类反馈仿真的 18 个退化配对中，最小间距均差仅 $+0.00329$ m。证据支持特定断流条件下的寿命调整，未支持广泛的跟踪或控制收益。
 
-\sub{English abstract}{中文摘要}
-\bi{Seven held-out sequences yield a Car 3D HOTA change of $+0.157$ points (95\% block interval $[-0.204,0.436]$). Longer retention helps when a two-second gap exceeds the original lifetime (0/57 to 42/57). The simulated clearance change of $+0.00329$ m misses the registered target.}{七个留出序列中，车辆三维 HOTA 改变 $+0.157$ 点，95\% 分块区间为 $[-0.204,0.436]$。两秒断流超过原保留期，延长保留使原身份恢复由 0/57 升至 42/57。仿真间距均差 $+0.00329$ m，未达预设门槛。}
-\sect{从一次失配出发}{A failure with a plausible association}
-\bi{开发序列 0000 第 122 帧，轨迹 1583 与点云观测 21 的关联 IoU 达 0.6694，但对目标 5 的更新后三维 IoU 仅 0.2373。点云框宽 2.783 m，真值宽 1.687 m，相机候选 IoU 为 0.4685。若误差源于中心位置，降低低质量观测的权重可能有用。若主要源于尺寸或朝向，调整位置滤波增益仍可能失配。}{In development sequence 0000, frame 122, track 1583 associated with cluster 21 at IoU 0.6694. The updated box reached just 0.2373 IoU with object 5. Its input cluster spanned 2.783 m in width against a 1.687 m reference. A camera proposal reached IoU 0.4685. Downweighting an unreliable centre might help a position error. A dimension or heading error can survive the same change in gain.}
-\bi{H1 是唯一主检验。H2 分离质量与新息，H3 改变保留期，H4 检查反馈下的间距。全文为本地技术报告，未提交榜单或期刊。}{H1 is primary. H2 separates quality from innovations, H3 changes retention and H4 measures feedback clearance. This local technical report has no leaderboard or journal submission.}
+\sect{从一次失配出发}
+开发序列 0000 第 122 帧，轨迹 1583 与点云观测 21 的关联 IoU 达 0.6694，但对目标 5 的更新后三维 IoU 仅 0.2373。点云框宽 2.783 m，真值宽 1.687 m，相机候选 IoU 为 0.4685。若误差源于中心位置，降低低质量观测的权重可能有用。若主要源于尺寸或朝向，调整位置滤波增益仍可能失配。
+H1 是唯一主检验。H2 分离质量与新息，H3 改变保留期，H4 检查反馈下的间距。全文为本地技术报告，未提交榜单或期刊。
 \clearpage
-\sect{相关工作与复现范围}{Related work and replication scope}
-\bi{围绕传感器融合、轨迹身份、预测和闭环控制，筛查 32 项工作，精读其中 10 项。2026 年 12 月 17 日写稿前复查最相近的两条出版记录。对 AGTrack 的判断限于出版信息与 KITTI 方法说明，对 Liu 等的判断限于摘要。}{We screened 32 works covering fusion, identity, prediction and control, with ten full-text readings. We rechecked the two closest publication records on 17 December 2026 before drafting. The comparison with AGTrack uses its bibliographic record and KITTI description. For Liu et al. we rely on the abstract.}
-\bi{SORT 和 Deep SORT 将运动关联与外观约束引入在线跟踪。AB3DMOT 提供三维线性滤波基线，Chiu 等研究匹配不确定性。EagerMOT 与 DeepFusionMOT 提示二维观测可弥补点云覆盖不足。本文双路起轨限制会放弃这种灵活性。}{SORT and Deep SORT use motion association and appearance constraints in online tracking. AB3DMOT supplies a linear 3D baseline, while Chiu et al. study uncertainty in matching. EagerMOT and DeepFusionMOT motivate continued use of 2D observations where point coverage is limited. Requiring two sensors at birth sacrifices some of this flexibility.}\cite{SORT,DeepSORT,AB3D,Chiu,Eager,DeepFusion}
+\sect{相关工作与复现范围}
+围绕传感器融合、轨迹身份、预测和闭环控制，筛查 32 项工作，精读其中 10 项。2026 年 12 月 17 日写稿前复查最相近的两条出版记录。对 AGTrack 的判断限于出版信息与 KITTI 方法说明，对 Liu 等的判断限于摘要。
+SORT 和 Deep SORT 将运动关联与外观约束引入在线跟踪。AB3DMOT 提供三维线性滤波基线，Chiu 等研究匹配不确定性。EagerMOT 与 DeepFusionMOT 提示二维观测可弥补点云覆盖不足。本文双路起轨限制会放弃这种灵活性。\cite{SORT,DeepSORT,AB3D,Chiu,Eager,DeepFusion}
 
-\sub{相近方法}{Closest approaches}
-\bi{AGTrack 已描述用检测质量与预测偏差调整滤波，并引入旋转形状相似性。Liu 等已有相机与激光雷达融合中的置信度更新。现有材料不足以确认两者的历史窗口或具体更新矩阵。本文不主张首次提出这些原理。可核验贡献在于共用原始扰动、按轨迹和传感器保存有界历史，并把关联变化、恢复与反馈间距分别检验。}{AGTrack already describes adapting a filter to detection quality and prediction discrepancy alongside a rotation-aware shape similarity. Liu et al. report confidence updates for camera and LiDAR fusion. The available descriptions do not establish their history windows or exactly which matrices change. We claim no priority for these principles. The contribution here is a paired implementation with shared raw perturbations, bounded histories per track and sensor, and separate tests of association, recovery and feedback clearance.}\cite{AGTrack,ConfidenceUpdate}
-\bi{Jiang 等同时估计过程噪声与观测噪声。本文固定过程噪声，单步新息无法区分运动模型失配与观测退化。}{Jiang et al. estimate both process and measurement noise. Here the process noise is fixed. One innovation cannot distinguish motion mismatch from measurement degradation.}\cite{NC2}
-\sub{论文基线}{Paper baseline}
-\bi{独立实现 AB3DMOT 核心。以相机相对位置、航向、尺寸和三维速度为十维状态。按类别用匈牙利指派最大化旋转三维重叠，阈值 0.10，三次连续命中输出，连续三次丢失删除。角度残差按 $\pi$ 周期折回。开发 0000 的 154 帧中，车辆二维和内部三维 HOTA 为 23.730 和 18.057，三维诊断匹配 173/215，条件 RMSE 为 0.547 m。}{We implemented the core AB3DMOT procedure independently. Its ten states represent relative camera position, yaw, dimensions and 3D velocity. Class-wise Hungarian assignment uses oriented 3D IoU at 0.10. Three consecutive hits allow output and three consecutive misses delete a track. Angular residuals wrap modulo $\pi$. Across 154 frames of development sequence 0000, Car 2D and internal 3D HOTA were 23.730 and 18.057. The diagnostic matched 173/215 instances at conditional RMSE 0.547 m.}
-\bi{替换了原检测器、噪声和验证划分，使用几何点云候选。未复现原文跨召回率 sAMOTA。正式 F 与该开发基线有自车运动、起轨及检测输入差异，不能直接作因果比较。}{The detector, noise settings and validation split differ. Geometric clusters replace the original detections. This replication omits recall-swept sAMOTA. Ego compensation, births and inputs differ between the pilot and formal F, precluding a causal comparison.}
+\sub{相近方法}
+AGTrack 已描述用检测质量与预测偏差调整滤波，并引入旋转形状相似性。Liu 等已有相机与激光雷达融合中的置信度更新。现有材料不足以确认两者的历史窗口或具体更新矩阵。本文不主张首次提出这些原理。可核验贡献在于共用原始扰动、按轨迹和传感器保存有界历史，并把关联变化、恢复与反馈间距分别检验。\cite{AGTrack,ConfidenceUpdate}
+Jiang 等同时估计过程噪声与观测噪声。本文固定过程噪声，单步新息无法区分运动模型失配与观测退化。\cite{NC2}
+\sub{论文基线}
+独立实现 AB3DMOT 核心。以相机相对位置、航向、尺寸和三维速度为十维状态。按类别用匈牙利指派最大化旋转三维重叠，阈值 0.10，三次连续命中输出，连续三次丢失删除。角度残差按 $\pi$ 周期折回。开发 0000 的 154 帧中，车辆二维和内部三维 HOTA 为 23.730 和 18.057，三维诊断匹配 173/215，条件 RMSE 为 0.547 m。
+替换了原检测器、噪声和验证划分，使用几何点云候选。未复现原文跨召回率 sAMOTA。正式 F 与该开发基线有自车运动、起轨及检测输入差异，不能直接作因果比较。
 \clearpage
-\sect{坐标、观测和滤波}{Frames, observations and filtering}
-\bi{世界系以首个 GPS 点为局部东、北、天原点。相机轴向右、下、前，雷达轴向前、左、上。列向量先经外参及校正，再由 $P_2,P_3$ 投影。标签底面中心的相机 $y$ 减去半高得到几何中心，仅用于评价。速度只旋转。自车位姿视为已知，其误差会传播到两路。}{The first GPS fix anchors a local east, north, up frame. Camera axes point right, down and forward. LiDAR axes point forward, left and up. Column vectors pass through extrinsics and rectification before projection with $P_2,P_3$. Subtracting half the height from camera $y$ converts labelled bottom centres to geometric centres for scoring. Velocities rotate without translation. Ego pose is treated as known, so its error can affect both sensors.}
-\sub{观测构造}{Observation construction}
-\bi{双目视觉使用历史 COCO 六类随机初始化训练的 YOLO11n，输入 640，保留分数至少 0.15 的人和车。SGBM 在框中心区取大于 3 像素的视差，至少十点。以中位数 $d$ 三角化，沿射线补偿前表面偏差。视觉质量 $q_c$ 由检测分数 $s$、有效比例 $f$ 和中位绝对偏差 MAD 构成。几何聚类独立产生雷达框，点数 $N$ 归一化为 $q_l$，车和人分别取 $N_0=110,45$。}{The historical six-class COCO YOLO11n was trained from random initialization. At input size 640 we retain cars and people scoring at least 0.15. Stereo SGBM needs ten central disparities above three pixels. Median disparity $d$ provides depth with a ray correction for the front surface. Camera quality uses score $s$, valid fraction $f$ and median absolute deviation. Independent geometric clusters provide LiDAR boxes with support $N$ and reference counts $N_0=110,45$ for cars and people.}
+\sect{坐标、观测和滤波}
+世界系以首个 GPS 点为局部东、北、天原点。相机轴向右、下、前，雷达轴向前、左、上。列向量先经外参及校正，再由 $P_2,P_3$ 投影。标签底面中心的相机 $y$ 减去半高得到几何中心，仅用于评价。速度只旋转。自车位姿视为已知，其误差会传播到两路。
+\sub{观测构造}
+双目视觉使用历史 COCO 六类随机初始化训练的 YOLO11n，输入 640，保留分数至少 0.15 的人和车。SGBM 在框中心区取大于 3 像素的视差，至少十点。以中位数 $d$ 三角化，沿射线补偿前表面偏差。视觉质量 $q_c$ 由检测分数 $s$、有效比例 $f$ 和中位绝对偏差 MAD 构成。几何聚类独立产生雷达框，点数 $N$ 归一化为 $q_l$，车和人分别取 $N_0=110,45$。
 \[
  q_c=sf/(1+\mathrm{MAD}/d),\qquad q_l=\mathrm{clip}(N/N_0,0.04,1).
 \]
-\sub{状态与可观性}{State and observability}
-\bi{令 $x=[p^\top,v^\top]^\top$，$p$ 为米，$v$ 为米每秒。$h$ 为帧间秒数，$I$ 表示单位阵。仅观测三维位置 $z$，使用零均值独立噪声近似。}{Let $x=[p^\top,v^\top]^\top$ with position in metres and velocity in metres per second. Let $h$ denote elapsed seconds and $I$ the identity. We observe only position $z$ and approximate errors as independent and zero-mean.}
+\sub{状态与可观性}
+令 $x=[p^\top,v^\top]^\top$，$p$ 为米，$v$ 为米每秒。$h$ 为帧间秒数，$I$ 表示单位阵。仅观测三维位置 $z$，使用零均值独立噪声近似。
 \[
  A=\begin{bmatrix}I&hI\\0&I\end{bmatrix},\quad H=[I\quad 0],\quad
  G=\begin{bmatrix}h^2I/2\\hI\end{bmatrix},\quad Q_x=G\,\mathrm{diag}(9,9,1)G^\top+10^{-7}I .
@@ -73,7 +63,7 @@
  \hat x^-=A\hat x,\quad P^-=APA^\top+Q_x,\quad
  R_s^0=U\,\mathrm{diag}(\sigma_s^2)U^\top .
 \]
-\bi{$U$ 把相机坐标旋转到世界系。相机标准差为 $(1,0.7,2.8)$ m，激光雷达标准差为 $(0.65,0.5,0.85)$ m。当 $h>0$ 时，矩阵 $[H^\top,(HA)^\top]^\top$ 满秩。单帧不能确定速度，断流期间仅预测。尺寸与朝向在雷达主更新时另行替换，不进入位置协方差。}{Here $U$ rotates camera coordinates into the world. Camera and LiDAR standard deviations are $(1,0.7,2.8)$ and $(0.65,0.5,0.85)$ m. The stacked matrix $[H^\top,(HA)^\top]^\top$ has full rank for $h>0$. One frame cannot determine velocity. Outages allow prediction only. Primary LiDAR updates replace shape and heading separately from position covariance.}
+$U$ 把相机坐标旋转到世界系。相机标准差为 $(1,0.7,2.8)$ m，激光雷达标准差为 $(0.65,0.5,0.85)$ m。当 $h>0$ 时，矩阵 $[H^\top,(HA)^\top]^\top$ 满秩。单帧不能确定速度，断流期间仅预测。尺寸与朝向在雷达主更新时另行替换，不进入位置协方差。
 \input{method.tex}
 \input{outcomes.tex}
 \input{feedback.tex}

@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -49,7 +49,7 @@ L 0 3
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="134.711259" y="179.822219" transform="rotate(-0 134.711259 179.822219)">−1.0</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="134.711259" y="180.240188" transform="rotate(-0 134.711259 180.240188)">−1.0</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -59,7 +59,7 @@ L 0 3
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="171.922719" y="179.822219" transform="rotate(-0 171.922719 179.822219)">−0.8</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="171.922719" y="180.240188" transform="rotate(-0 171.922719 180.240188)">−0.8</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -69,7 +69,7 @@ L 0 3
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="209.134179" y="179.822219" transform="rotate(-0 209.134179 179.822219)">−0.6</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="209.134179" y="180.240188" transform="rotate(-0 209.134179 180.240188)">−0.6</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -79,7 +79,7 @@ L 0 3
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="246.345639" y="179.822219" transform="rotate(-0 246.345639 179.822219)">−0.4</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="246.345639" y="180.240188" transform="rotate(-0 246.345639 180.240188)">−0.4</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -89,7 +89,7 @@ L 0 3
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="283.557099" y="179.822219" transform="rotate(-0 283.557099 179.822219)">−0.2</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="283.557099" y="180.240188" transform="rotate(-0 283.557099 180.240188)">−0.2</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -99,7 +99,7 @@ L 0 3
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="320.768559" y="179.822219" transform="rotate(-0 320.768559 179.822219)">0.0</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="320.768559" y="180.240188" transform="rotate(-0 320.768559 180.240188)">0.0</text>
      </g>
     </g>
     <g id="xtick_7">
@@ -109,7 +109,7 @@ L 0 3
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="357.980019" y="179.822219" transform="rotate(-0 357.980019 179.822219)">0.2</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="357.980019" y="180.240188" transform="rotate(-0 357.980019 180.240188)">0.2</text>
      </g>
     </g>
     <g id="xtick_8">
@@ -119,36 +119,36 @@ L 0 3
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="395.191479" y="179.822219" transform="rotate(-0 395.191479 179.822219)">0.4</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="395.191479" y="180.240188" transform="rotate(-0 395.191479 180.240188)">0.4</text>
      </g>
     </g>
     <g id="text_9">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle" x="271.955906" y="193.822844" transform="rotate(-0 271.955906 193.822844)">Minimum separation difference (QI − F, m)</text>
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle" x="271.955906" y="195.021282" transform="rotate(-0 271.955906 195.021282)">最小间距差（QI − F，米）</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_9"/>
      <g id="text_10">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="43.735372" transform="rotate(-0 105.762205 43.735372)">Normal</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="44.014122" transform="rotate(-0 105.762205 44.014122)">正常</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_10"/>
      <g id="text_11">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="80.73774" transform="rotate(-0 105.762205 80.73774)">LiDAR outage</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="81.032115" transform="rotate(-0 105.762205 81.032115)">雷达中断</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_11"/>
      <g id="text_12">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="117.740107" transform="rotate(-0 105.762205 117.740107)">Occlusion</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="118.046357" transform="rotate(-0 105.762205 118.046357)">遮挡</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_12"/>
      <g id="text_13">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="154.742475" transform="rotate(-0 105.762205 154.742475)">Joint</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="155.021225" transform="rotate(-0 105.762205 155.021225)">联合退化</text>
      </g>
     </g>
    </g>
@@ -242,19 +242,19 @@ L 431.149606 167.244094
    <g id="legend_1">
     <g id="PathCollection_9">
      <g>
-      <use xlink:href="#m40e8dbe008" x="127.962205" y="19.682687" style="fill: #00756f; stroke: #00756f"/>
+      <use xlink:href="#m40e8dbe008" x="127.962205" y="20.295187" style="fill: #00756f; stroke: #00756f"/>
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #22374c" x="137.962205" y="21.782687" transform="rotate(-0 137.962205 21.782687)">Brake</text>
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #22374c" x="137.962205" y="22.395187" transform="rotate(-0 137.962205 22.395187)">制动</text>
     </g>
     <g id="PathCollection_10">
      <g>
-      <use xlink:href="#m9d06ff084c" x="178.512205" y="19.682687" style="fill: #ae4c26; stroke: #ae4c26"/>
+      <use xlink:href="#m9d06ff084c" x="171.562205" y="20.295187" style="fill: #ae4c26; stroke: #ae4c26"/>
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #22374c" x="188.512205" y="21.782687" transform="rotate(-0 188.512205 21.782687)">Merge</text>
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #22374c" x="181.562205" y="22.395187" transform="rotate(-0 181.562205 22.395187)">并线</text>
     </g>
    </g>
   </g>

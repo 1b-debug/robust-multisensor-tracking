@@ -22,6 +22,6 @@
 - 主案例按正式序列编号排序，选 joint 下 F 与 QI 诊断匹配有差异的最早帧，GT ID 升序破平；无差异时取最早共同漏检。另各取最早出现的正确恢复与错接，缺项明示。预测使用 1 和 2 秒世界坐标 CV，对照静止保持，报告 ADE/FDE、有效和缺失分母。风险提示仅为离线估计。
 - 每序列 105 格，7 序列共 735 格、348600 次帧处理。开发环境 0000 F 去前 10 帧后的跟踪 P50 约 10 ms，含输出和评分按 0.03–0.15 s/帧估计。缓存另计，CPU 并行按内存限制。估计 10–40 GiB，至少保留 40 GiB。正式一次，逐格核验恢复。遇摘要不符、非有限值、磁盘余量不足或定义缺陷停止对应队列。缺陷记录影响、修订冻结、重跑全部受影响配对，保留旧结果并标复评。结果好坏不触发重调。
 
-### Scope
+### 适用范围
 
-The registered outcome is the paired Car 3D HOTA change over eleven degradations. Internal oriented IoU uses KITTI 2D visibility filtering. This is a local sequence study, with five conservative geographical blocks. The only primary contrast is QI versus F. Other comparisons are exploratory. The single-actor closed loop has a separate frozen protocol and a single-sensor birth policy.
+五个地理块的本地研究，仅以 11 种退化下车辆三维 HOTA 的 QI−F 为主比较，保留 KITTI 二维可见性筛选。闭环采用单传感器起轨，协议独立。

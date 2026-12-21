@@ -1,30 +1,30 @@
 \clearpage
-\sect{从预测到反馈}{From forecasts to feedback}
-\bi{对正常车辆的完整真值窗口，使用世界系常速度外推 $p(t+\tau)=p(t)+v(t)\tau$，对照为位置保持。ADE 是未来各步位置距离的均值，FDE 取终点。仅比较同一方法已匹配起点的两个预测器。漏轨减少覆盖。}{On clean Car windows with continuous ground truth, world-frame extrapolation $p(t+\tau)=p(t)+v(t)\tau$ competes with holding position. ADE averages future position distances and FDE uses the endpoint. The two predictors share matched starts within each method. Missing tracks reduce coverage.}
+\sect{从预测到反馈}
+对正常车辆的完整真值窗口，使用世界系常速度外推 $p(t+\tau)=p(t)+v(t)\tau$，对照为位置保持。ADE 是未来各步位置距离的均值，FDE 取终点。仅比较同一方法已匹配起点的两个预测器。漏轨减少覆盖。
 \begin{center}\small
 \begin{tabular}{llrrr}\toprule
-&\bi{时长}{Horizon}&\bi{覆盖}{Coverage}&ADE (m)&FDE (m)\\\midrule
+&时长&覆盖&ADE (m)&FDE (m)\\\midrule
 F&1 s&4856/8645&0.917 / 2.892&1.291 / 4.871\\
 QI&1 s&4764/8645&0.898 / 2.916&1.254 / 4.905\\
 F&2 s&4005/7164&1.368 / 5.574&2.394 / 10.173\\
 QI&2 s&3911/7164&1.310 / 5.631&2.280 / 10.270\\\bottomrule
 \end{tabular}
-\captionof{table}{\bi{按预测窗口合并。各列为常速度 / 保持，误差越低越好。}{Pooled windows. Each error pair gives velocity / hold, lower is better.}}
+\captionof{table}{按预测窗口合并。各列为常速度 / 保持，误差越低越好。}
 \end{center}
-\bi{QI 误差更低但覆盖更少，不能归因于相同目标上的预测改善。离线风险提示器用相对运动检测潜在接触。记录好的自车轨迹不响应控制，因此另设同步反馈实验。}{Lower conditional errors for QI accompany lower coverage. This cannot establish a gain on identical targets. An offline risk monitor uses relative motion to detect possible contact. Recorded ego motion cannot respond to commands, motivating a separate synchronous experiment.}
-\sub{闭环协议}{Feedback protocol}
-\bi{H4 于 16:08:25（UTC+8）冻结。以 0.1 s 步长模拟自车和一辆按脚本制动或并线的车。种子 101、202、303 共六个场景种子组合。每组合运行理想当前状态 O 一次，以及视觉 V、F、QI 各四种条件，共 78 次、8955 帧。使用带噪声框，允许单路起轨，QI 初始协方差已依赖质量。这两点均与 H1 不同。}{H4 was frozen at 16:08:25 UTC+8. At 0.1 s intervals the ego vehicle responds to a scripted brake or merge. Seeds 101, 202 and 303 yield six scene-seed combinations. Each includes exact current state O once, plus vision V, F and QI under four conditions each, giving 78 runs and 8,955 frames. The noisy-box simulation allows single-stream births and QI scales initial covariance by quality. Both choices differ from H1.}
-\bi{正常丢失概率 3\%。雷达在 $[1.4,2.9)$ s 中断，遮挡时两路在 $[1.4,2.4)$ s 中断。联合退化在 $[1,4)$ s 将丢失升至 35\%，视觉标准差加倍，雷达增至三倍。质量均值参数从 0.86 降至 0.28，可能偏向自适应方法。}{Nominal dropout is 3\%. LiDAR outage spans $[1.4,2.9)$ s and occlusion masks both streams on $[1.4,2.4)$ s. Joint degradation on $[1,4)$ s raises dropout to 35\%, doubles camera deviations and triples LiDAR deviations. Lowering the score mean parameter from 0.86 to 0.28 can favor adaptation.}
-\bi{若当前或一秒预测横向距离不超过 1.95 m，前方目标参与限速。以一秒纵向位移估计速度，叠加 $0.65(g-2-0.9v)$，$g$ 为估计车间距。无有效预测时回退至 6 m/s。纯追踪转向，轴距 2.7 m。}{An actor ahead within 1.95 m laterally now or one second ahead constrains speed. Its one-second displacement estimates speed, adjusted by $0.65(g-2-0.9v)$ for estimated bumper gap $g$. Missing forecasts trigger 6 m/s fallback. Pure pursuit steers a 2.7 m wheelbase.}
+QI 误差更低但覆盖更少，不能归因于相同目标上的预测改善。离线风险提示器用相对运动检测潜在接触。记录好的自车轨迹不响应控制，因此另设同步反馈实验。
+\sub{闭环协议}
+H4 于 16:08:25（UTC+8）冻结。以 0.1 s 步长模拟自车和一辆按脚本制动或并线的车。种子 101、202、303 共六个场景种子组合。每组合运行理想当前状态 O 一次，以及视觉 V、F、QI 各四种条件，共 78 次、8955 帧。使用带噪声框，允许单路起轨，QI 初始协方差已依赖质量。这两点均与 H1 不同。
+正常丢失概率 3\%。雷达在 $[1.4,2.9)$ s 中断，遮挡时两路在 $[1.4,2.4)$ s 中断。联合退化在 $[1,4)$ s 将丢失升至 35\%，视觉标准差加倍，雷达增至三倍。质量均值参数从 0.86 降至 0.28，可能偏向自适应方法。
+若当前或一秒预测横向距离不超过 1.95 m，前方目标参与限速。以一秒纵向位移估计速度，叠加 $0.65(g-2-0.9v)$，$g$ 为估计车间距。无有效预测时回退至 6 m/s。纯追踪转向，轴距 2.7 m。
 
 \clearpage
-\sect{闭环结果与反例}{Feedback outcomes and counterexample}
-\bi{H4 要求退化组最小间距均差至少 $+0.25$ m，正常组不低于 $-0.25$ m，两组均不增加碰撞或超时，共同完成者均值延迟不超过 0.5 s。间距取两车矩形分离轴最大投影间隙，负值表示穿透。10 Hz 离散检查可能漏掉步间接触。}{H4 requires degraded mean minimum clearance gain of at least $+0.25$ m and nominal change of at least $-0.25$ m. Neither group may add crashes or timeouts. Mean delay among common completions must stay within 0.5 s. Clearance is the greatest separating projection gap of the vehicle rectangles. Negative values indicate penetration. A 10 Hz check may miss between-step contact.}
+\sect{闭环结果与反例}
+H4 要求退化组最小间距均差至少 $+0.25$ m，正常组不低于 $-0.25$ m，两组均不增加碰撞或超时，共同完成者均值延迟不超过 0.5 s。间距取两车矩形分离轴最大投影间隙，负值表示穿透。10 Hz 离散检查可能漏掉步间接触。
 \begin{center}
 \includegraphics[width=\linewidth]{clearance.pdf}
-\captionof{figure}{\bi{每点对应一个脚本和种子。纵向微移区分重复。仅两类脚本，不做总体推断。}{Each point represents one script and seed. Vertical offsets reveal repeats. Two scripts cannot support population inference.}}
+\captionof{figure}{每点对应一个脚本和种子。纵向微移区分重复。仅两类脚本，不做总体推断。}
 \end{center}
-\bi{18 对退化与 6 对正常的均差分别为 $+0.00329$ 和 $+0.16878$ m。两组平均通行时间差均为 $-0.01667$ s。F、QI 各完成全部 24 次。联合退化间距从 3.335 m 降至 3.095 m，jerk 均方根从 19.041 升至 19.429 $\mathrm{m/s^3}$。H4 未获支持。}{The 18 degraded and six nominal pairs average $+0.00329$ and $+0.16878$ m respectively. Both groups average $-0.01667$ s passage change. F and QI each completed all 24 runs. Joint clearance fell from 3.335 to 3.095 m while RMS jerk rose from 19.041 to 19.429 $\mathrm{m/s^3}$. H4 is unsupported.}
-\sub{首个失败}{First failure}
-\bi{并线、种子 101、O 在 3.1 s 碰撞。理想状态从开始就跳过保守回退。3.0 s 的规划只检查当前和一秒后的横向位置，漏掉期间穿越。三种子重复同一确定性失败。无法据此断言噪声观测更安全。}{Merge seed 101 with O collided at 3.1 s. Exact state bypassed conservative fallback at startup. At 3.0 s the planner checked the current and one-second lateral endpoints and missed the crossing between them. Three seeds repeat one deterministic failure. This cannot establish that noisy observations are safer.}
-\bi{另以训练图纹理渲染双目与后表面点云。第 16 帧覆盖加速度后，第 17 帧原始观测变化，后续指令差为 $-0.937$ $\mathrm{m/s^2}$。冻结相对位置的负控未通过反馈判据。}{A separate training-texture stereo and rear-surface scan test overrides acceleration at frame 16. Raw inputs change at frame 17 with a command difference of $-0.937$ $\mathrm{m/s^2}$. Freezing relative positions as a negative control fails the feedback criterion.}
+18 对退化与 6 对正常的均差分别为 $+0.00329$ 和 $+0.16878$ m。两组平均通行时间差均为 $-0.01667$ s。F、QI 各完成全部 24 次。联合退化间距从 3.335 m 降至 3.095 m，jerk 均方根从 19.041 升至 19.429 $\mathrm{m/s^3}$。H4 未获支持。
+\sub{首个失败}
+并线、种子 101、O 在 3.1 s 碰撞。理想状态从开始就跳过保守回退。3.0 s 的规划只检查当前和一秒后的横向位置，漏掉期间穿越。三种子重复同一确定性失败。无法据此断言噪声观测更安全。
+另以训练图纹理渲染双目与后表面点云。第 16 帧覆盖加速度后，第 17 帧原始观测变化，后续指令差为 $-0.937$ $\mathrm{m/s^2}$。冻结相对位置的负控未通过反馈判据。

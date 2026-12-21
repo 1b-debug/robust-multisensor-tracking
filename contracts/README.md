@@ -1,4 +1,4 @@
-# 离线感知与短时风险 / Offline risk contract
+# 离线感知与短时风险
 
 `kitti-risk/1`，适用于真实 KITTI 序列。该模块不读取标注，不能改变录制的行驶轨迹。闭环规划、控制与指令时刻另见 [simulation](../simulation/protocol.md)。预测接触表示当前状态与假设下两个矩形可能相遇，不能据此统计真实事故或验证安全性。
 
@@ -37,11 +37,3 @@ for i in range(2):
 风险输出与帧对齐。id、ttc_s、relative_xz_mps、sigma_xz_1s_m 仅在有预测接触时有效。ego_world_mps 在首帧为空。无有效接触时字段为 null，reason 区分缺前帧、无可见轨迹、无效预测和时域内无接触。invalid 计数单列。缺预测不解读为道路畅通，离线流程只返回提示，闭环仿真有独立限速回退。
 
 第 n 步世界系位置协方差由 forecast_covariance 精确重建。令 d=0.1 秒、H=[I,ndI]。取 HPHᵀ，叠加独立加速度噪声 diag(9,9,1) 乘 d⁴ n(4n²−1)/12，再加每步数值正则累积的 10⁻⁷[n+d²n(n−1)(2n−1)/6]I。系数来自对每步 (i+1/2)² 和 i² 求和。单测逐步传播 20 次，与闭式结果容差 10⁻¹²。sigma_xz_1s_m 为目标 1 秒位置协方差旋回当前相机后横向和纵向标准差，仅作诊断。没有加入自车定位和航向误差，也没有把标准差解释为碰撞概率。
-
-## English
-
-Each sequence owns a fresh RiskMonitor. Feed consecutive frames and projected confirmed tracks to step after filtering. No labels, future poses or controller commands enter this diagnostic. The nominal acquisition and receipt time equals frame/10 seconds. Missing data stay missing. The helper clock rejects stale, repeated and out-of-order packets in asynchronous fixtures. Measurement indices refer to selected camera observations first, then selected LiDAR proposals.
-
-Estimate ego velocity by a backward difference of camera origins. Subtract it from the target velocity derived from the 1 s forecast, then express relative motion in the current camera x-z plane. Approximate the ego footprint by a 1.8 m wide, 4.5 m long rectangle centred at the camera. Intersect the four continuous separating-axis time intervals for two fixed-heading rectangles with [0,2] seconds. Select earliest contact, then lowest track ID. Existing overlap yields zero. Missing, invalid and out-of-horizon predictions receive explicit reasons. These are model-based warnings on recorded data. They do not measure actual collisions.
-
-The position uncertainty is reconstructible from posterior covariance at each 0.1 s tick by forecast_covariance, using the same independent process noise as fusion.py. The one-second relative-axis target deviations omit ego uncertainty. The audit command checks receipt hashes, observation selection, track covariance, forecasts and recomputed risk.
