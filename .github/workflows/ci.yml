@@ -5,6 +5,8 @@ permissions:
 jobs:
   cpu:
     runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
     timeout-minutes: 30
     defaults:
       run:

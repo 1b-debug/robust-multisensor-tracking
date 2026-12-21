@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import sys
 from math import isclose
 from pathlib import Path
 from statistics import mean
@@ -16,6 +17,8 @@ def table(path):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--interval", action="store_true", help="用 NumPy 重算分块区间")
     args = parser.parse_args()
