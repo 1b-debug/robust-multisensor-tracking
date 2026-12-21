@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -54,7 +54,7 @@ L 0 3
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="142.037102" y="247.853716" transform="rotate(-0 142.037102 247.853716)">−3</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="142.037102" y="248.271684" transform="rotate(-0 142.037102 248.271684)">−3</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -69,7 +69,7 @@ L 193.800956 11.225197
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="193.800956" y="247.853716" transform="rotate(-0 193.800956 247.853716)">−2</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="193.800956" y="248.271684" transform="rotate(-0 193.800956 248.271684)">−2</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -84,7 +84,7 @@ L 245.56481 11.225197
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="245.56481" y="247.853716" transform="rotate(-0 245.56481 247.853716)">−1</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="245.56481" y="248.271684" transform="rotate(-0 245.56481 248.271684)">−1</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -99,7 +99,7 @@ L 297.328663 11.225197
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="297.328663" y="247.853716" transform="rotate(-0 297.328663 247.853716)">0</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="297.328663" y="248.271684" transform="rotate(-0 297.328663 248.271684)">0</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -114,7 +114,7 @@ L 349.092517 11.225197
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="349.092517" y="247.853716" transform="rotate(-0 349.092517 247.853716)">1</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="349.092517" y="248.271684" transform="rotate(-0 349.092517 248.271684)">1</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -129,90 +129,90 @@ L 400.856371 11.225197
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle; fill: #22374c" x="400.856371" y="247.853716" transform="rotate(-0 400.856371 247.853716)">2</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #22374c" x="400.856371" y="248.271684" transform="rotate(-0 400.856371 248.271684)">2</text>
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: middle" x="271.955906" y="261.854341" transform="rotate(-0 271.955906 261.854341)">Car 3D HOTA difference (QI − F, points)</text>
+     <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle" x="271.955906" y="263.052778" transform="rotate(-0 271.955906 263.052778)">车辆三维 HOTA 差值（QI − F，点）</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_13"/>
      <g id="text_8">
-      <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="24.448681" transform="rotate(-0 105.762205 24.448681)">Primary mean</text>
+      <text style="font-weight: 700; font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="24.770556" transform="rotate(-0 105.762205 24.770556)">主比较均值</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_14"/>
      <g id="text_9">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="41.422195" transform="rotate(-0 105.762205 41.422195)">Clean</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="41.689695" transform="rotate(-0 105.762205 41.689695)">无退化</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_15"/>
      <g id="text_10">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="58.39571" transform="rotate(-0 105.762205 58.39571)">Low light</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="58.690085" transform="rotate(-0 105.762205 58.690085)">低照</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_16"/>
      <g id="text_11">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="75.369225" transform="rotate(-0 105.762205 75.369225)">50% points</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="75.667975" transform="rotate(-0 105.762205 75.667975)">50% 点云</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_17"/>
      <g id="text_12">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="92.342739" transform="rotate(-0 105.762205 92.342739)">25% points</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="92.641489" transform="rotate(-0 105.762205 92.641489)">25% 点云</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_18"/>
      <g id="text_13">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="109.316254" transform="rotate(-0 105.762205 109.316254)">Joint</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="109.595004" transform="rotate(-0 105.762205 109.595004)">联合退化</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_19"/>
      <g id="text_14">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="126.289769" transform="rotate(-0 105.762205 126.289769)">Occlusion</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="126.596019" transform="rotate(-0 105.762205 126.596019)">遮挡</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_20"/>
      <g id="text_15">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="143.263283" transform="rotate(-0 105.762205 143.263283)">Camera off 0.5 s</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="143.557658" transform="rotate(-0 105.762205 143.557658)">相机中断 0.5 s</text>
      </g>
     </g>
     <g id="ytick_9">
      <g id="line2d_21"/>
      <g id="text_16">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="160.236798" transform="rotate(-0 105.762205 160.236798)">Camera off 1 s</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="160.531173" transform="rotate(-0 105.762205 160.531173)">相机中断 1 s</text>
      </g>
     </g>
     <g id="ytick_10">
      <g id="line2d_22"/>
      <g id="text_17">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="177.210313" transform="rotate(-0 105.762205 177.210313)">Camera off 2 s</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="177.504688" transform="rotate(-0 105.762205 177.504688)">相机中断 2 s</text>
      </g>
     </g>
     <g id="ytick_11">
      <g id="line2d_23"/>
      <g id="text_18">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="194.183827" transform="rotate(-0 105.762205 194.183827)">LiDAR off 0.5 s</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="194.478202" transform="rotate(-0 105.762205 194.478202)">雷达中断 0.5 s</text>
      </g>
     </g>
     <g id="ytick_12">
      <g id="line2d_24"/>
      <g id="text_19">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="211.157342" transform="rotate(-0 105.762205 211.157342)">LiDAR off 1 s</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="211.451717" transform="rotate(-0 105.762205 211.451717)">雷达中断 1 s</text>
      </g>
     </g>
     <g id="ytick_13">
      <g id="line2d_25"/>
      <g id="text_20">
-      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="228.130857" transform="rotate(-0 105.762205 228.130857)">LiDAR off 2 s</text>
+      <text style="font-size: 8px; font-family: 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #22374c" x="105.762205" y="228.425232" transform="rotate(-0 105.762205 228.425232)">雷达中断 2 s</text>
      </g>
     </g>
    </g>

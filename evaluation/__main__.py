@@ -1,4 +1,4 @@
-"""Replay a development baseline or evaluate an existing frame stream."""
+"""回放开发集基线或评估已有帧序列。"""
 
 import argparse
 import hashlib
@@ -13,13 +13,13 @@ from .metrics import evaluate
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("frames", type=Path, help="JSON Lines, one frame per line")
+    parser.add_argument("frames", type=Path, help="JSON Lines 文件，每行一帧")
     parser.add_argument("labels", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument(
         "--baseline-calibration",
         type=Path,
-        help="run geometric LiDAR baseline before scoring",
+        help="评分前运行激光雷达几何基线",
     )
     parser.add_argument("--outage", nargs=2, type=float, action="append", default=[])
     args = parser.parse_args()

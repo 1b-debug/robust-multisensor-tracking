@@ -1,11 +1,11 @@
-"""XeLaTeX + BibTeX. Build both versions from shared tables and sources."""
+"""XeLaTeX + BibTeX. 编译中文报告。"""
 
 from pathlib import Path
 import subprocess
 import os
 
 os.chdir(Path(__file__).resolve().parent)
-for lang in ("zh", "en"):
+for lang in ("zh",):
     for tool in ("xelatex", "bibtex", "xelatex", "xelatex"):
         cmd = (
             [tool, lang]

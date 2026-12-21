@@ -18,7 +18,7 @@ RUST = "#AE4C26"
 mpl.rcParams.update(
     {
         "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+        "font.sans-serif": ["Microsoft YaHei", "DejaVu Sans"],
         "font.size": 8,
         "pdf.fonttype": 42,
         "svg.fonttype": "none",
@@ -61,19 +61,19 @@ def tracking():
     data = json.loads((RESULTS / "tracking-v1/summary.json").read_bytes())["Car"]
     keys = ["clean", *cfg["primary"]]
     names = [
-        "Primary mean",
-        "Clean",
-        "Low light",
-        "50% points",
-        "25% points",
-        "Joint",
-        "Occlusion",
-        "Camera off 0.5 s",
-        "Camera off 1 s",
-        "Camera off 2 s",
-        "LiDAR off 0.5 s",
-        "LiDAR off 1 s",
-        "LiDAR off 2 s",
+        "主比较均值",
+        "无退化",
+        "低照",
+        "50% 点云",
+        "25% 点云",
+        "联合退化",
+        "遮挡",
+        "相机中断 0.5 s",
+        "相机中断 1 s",
+        "相机中断 2 s",
+        "雷达中断 0.5 s",
+        "雷达中断 1 s",
+        "雷达中断 2 s",
     ]
     rows = [data["primary"]["QI-F"], *[data["condition"][k] for k in keys]]
     assert round(rows[0]["mean"], 3) == 0.157 and len(names) == len(rows)
@@ -95,7 +95,7 @@ def tracking():
     ax.axhline(-0.5, color="#A2B2BA", lw=0.6)
     ax.set_yticks(-np.arange(len(names)), names)
     ax.get_yticklabels()[0].set_weight("bold")
-    ax.set_xlabel("Car 3D HOTA difference (QI − F, points)", labelpad=6)
+    ax.set_xlabel("车辆三维 HOTA 差值（QI − F，点）", labelpad=6)
     save(fig, "tracking")
 
 
@@ -115,13 +115,13 @@ def clearance():
                 s=14,
                 marker=marker,
                 color=color,
-                label=scene.capitalize() if j == 0 else None,
+                label={"brake": "制动", "merge": "并线"}[scene] if j == 0 else None,
             )
-    ax.set_yticks([0, -1, -2, -3], ["Normal", "LiDAR outage", "Occlusion", "Joint"])
+    ax.set_yticks([0, -1, -2, -3], ["正常", "雷达中断", "遮挡", "联合退化"])
     ax.set_ylim(-3.42, 0.87)
     ax.grid(False)
     ax.legend(frameon=False, ncol=2, loc="upper left", handletextpad=0.25, columnspacing=1.2)
-    ax.set_xlabel("Minimum separation difference (QI − F, m)", labelpad=6)
+    ax.set_xlabel("最小间距差（QI − F，米）", labelpad=6)
     save(fig, "clearance")
 
 

@@ -50,6 +50,6 @@ def ensure(parent: Path, fetch: bool = False, mirror: Path | None = None) -> Non
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--mirror", type=Path, help="offline directory of sibling Git repositories")
+    parser.add_argument("--mirror", type=Path, help="同级 Git 仓库所在的离线目录")
     options = parser.parse_args()
     ensure(Path(__file__).resolve().parents[1], options.fetch, options.mirror)

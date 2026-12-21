@@ -1,4 +1,4 @@
-# 本地跟踪评测 / Local tracking evaluation
+# 本地跟踪评测
 
 ## 两条评测路径
 
@@ -23,11 +23,3 @@ python -m evaluation ../../experiments/metrics/replay-01/tracks.jsonl ../../data
 开发序列 0000 共 154 帧，Car 二维及内部三维 HOTA 分别为 23.7300、18.0572，Pedestrian 为 2.4476、1.9759。Car 二维 CLEAR FP 850、FN 51，三维 FP 930、FN 131。三维诊断匹配 173/215，位置 RMSE 0.547 m，受匹配筛选影响。Pedestrian 有效真值仅 19 个实例，点云几何候选有大量误报。数字来自开发基线，不能代替正式评估。
 
 按标签顺序选择前帧匹配、当前帧首次失配的 Car。第 122 帧真值 5 的原轨迹 1583 仍匹配源观测 21，关联 IoU 0.6694。点云候选与真值 IoU 0.2444，更新后 0.2373。相机候选 2 对应 0.4685。点云候选宽 2.783 m，真值宽 1.687 m。该案例说明身份维持与定位可同时出现不同结果。可检验预测是相机可靠而点云退化时，按传感器分别调节观测噪声有望减少中心漂移。若误差主要来自尺寸与航向，单改中心权重可能仍无法提高三维 HOTA。
-
-## English protocol
-
-Run the commands above from the repository root, replacing the private example paths and using fresh output directories. The first data command tracks raw LiDAR proposals with the independent paper baseline. The second only evaluates stored predictions. Each frame supplies a zero-based index, increasing time in seconds, a world-from-camera pose and tracks with integer IDs, class, rectified camera geometric centre, length/width/height, KITTI yaw and projected xyxy pixels. Optional forecasts map offset seconds to world xyz. The reference runner consumes observations and image shape before opening labels.
-
-The official TrackEval 1.3.0 KITTI reader handles distractors, truncation, occlusion and unmatched small or DontCare predictions. The internal 3D result uses the same retained objects and oriented volume IoU. This local score depends on camera visibility. HOTA averages 19 globally aligned thresholds from .05 to .95. CLEAR and identity use .50. Rates are percentages for HOTA, DetA, AssA and IDF1. Retain empty-class false positives separately from supported-sequence macro means. Diagnostic Hungarian matches maximize summed 3D IoU after zeroing overlaps below .25. Position errors condition on matches. Recovery requires a previous match and continuous valid labels over the outage and one full second afterwards at 10 Hz. Report wrong first ID, unrecovered count and mean delay among successful recoveries. Forecast coverage counts contiguous labelled windows. FDE requires a matched origin and endpoint forecast, ADE all intermediate world positions too.
-
-The [paper](https://arxiv.org/abs/2008.08063) motivates the ten-state linear filter and 3D assignment. Local choices include a .10 link cutoff, three consecutive hits to publish, deletion on the third miss, relative camera motion and geometric proposals. The detector, sequences and metric differ from the paper. On development sequence 0000 the 154-frame 2D/internal 3D HOTA pairs are Car 23.7300/18.0572 and Pedestrian 2.4476/1.9759. The first Car diagnostic loss after a match occurs at frame 122, GT 5. Track 1583 still accepts candidate 21 at .6694 association IoU. Truth overlaps are .2444 for LiDAR, .2373 after filtering and .4685 for camera candidate 2. Width inflation (2.783 m vs 1.687 m) can limit center-only adaptation. The independent rerun matched both class reports exactly. Codex implemented the adaptation and tests from the paper and project interfaces. [TrackEval](https://github.com/JonathonLuiten/TrackEval) supplies metric implementations. [KITTI](https://www.cvlibs.net/datasets/kitti/) data remain subject to CC BY-NC-SA 3.0.

@@ -1,8 +1,8 @@
-# 配对结果 / Paired estimates
+# 配对结果
 
-- [Tracking CSV](tracking.csv) contains 735 runs × 2 classes. Sequence IDs are strings. 2d and 3d HOTA, IDF1, DetA and AssA use a 100-point scale. Missing values denote empty denominators. Keep empty-class false positives. See the [matching rules](../../evaluation/README.md).
-- [Summary](summary.json) retains every registered sequence change and block interval. [Protocol](../../docs/tracking-v1.md) defines the decision gates. The primary change of +0.157 points does not meet the +0.5 target.
-- [Point estimates](point.json) are cluster support scores stratified by class, sequence, seed and thinning. [Strata](strata.json) contains the sequences field of the diagnostics output, including natural occlusion, accepted innovations and offline risk counts. No frame-level labels are bundled.
-- [CPU timing](benchmark.json) covers all 294 frames of clean 0010, no detection cache, batch one, with ten warm-up frames. [Raw simulation timing](../h4-v1/sensor-timing.json) is a separate 31-frame brake/F/normal/700 run with three logical CPUs, OpenCV and BLAS set to one thread, no sensor disk writes. It skips five frames for quantiles. Rendering, stereo inference, LiDAR, tracking, planning and total latency are milliseconds. The full pipeline achieved 2.815 frames/s. Both CPU runs used an i7-14650HX on Windows. No GPU inference memory was allocated by these runs.
+- [跟踪表](tracking.csv)含 735 格，每格两类。序列编号按字符串读。二维和三维 HOTA、IDF1、DetA、AssA 用百分制。空分母留空，空类误报保留。见[匹配规则](../../evaluation/README.md)。
+- [汇总](summary.json)含各序列变化及分块区间。按[判据](../../docs/tracking-v1.md)，主比较 +0.157 点未达到 +0.5 点。
+- [点云指标](point.json)按类、序列、种子、抽稀程度分层。[诊断](strata.json)含自然遮挡、接受的新息和离线风险计数，不分发逐帧标注。
+- [真实序列计时](benchmark.json)为 0010 正常组全部 294 帧，批量 1，无检测缓存，预热 10 帧。[原始仿真计时](../h4-v1/sensor-timing.json)另测制动/F/正常/700 的 31 帧，三逻辑核心，OpenCV 与 BLAS 各一线程，传感器不写盘，前五帧不进分位数。渲染、双目推理、点云、跟踪、规划及总耗时均用毫秒。整链 2.815 帧/秒。两次均为 Windows i7-14650HX，无 GPU 推理显存分配。
 
 主量为各序列 11 个条件的等权配对差，再对 7 序列取均值。自然遮挡与注入退化分表。分类校准改善没有达到跟踪实用增益门槛。真实序列按帧读盘，原始仿真计时排除写盘。两者均不满足 10 Hz 实时要求。完整数值、失败帧、两秒断流恢复与短断流代价见[报告](../../paper/zh.pdf)。

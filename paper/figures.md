@@ -1,7 +1,7 @@
-# Quantitative figures
+# 定量图表
 
-The primary forest plot asks whether the eleven paired degradations support a general gain. The leading diamond shows their registered mean, followed by the clean reference and all eleven constituents. Each point aggregates seven sequence differences. Horizontal ranges are marginal percentile intervals from 10,000 paired five-block draws. They do not adjust for inspecting multiple conditions. The additional three double outages test retention separately in Table 3. No removal of unfavorable conditions.
+图一的菱形为预注册退化均值，其后是正常与全部 11 个退化条件。每点合并七个序列差值，横线为五个地理块配对重采样 10,000 次的边际百分位区间，未校正多重比较。三项双路中断另在表 3 检验轨迹保留期。
 
-The second plot asks why average clearance change is small. Keep all 24 paired simulated runs, grouping by condition with separate seed offsets. The two scenario scripts share seeds, so the points illustrate variation and are not independent safety trials.
+图二保留全部 24 对仿真，按条件分组、种子错位。两脚本共用种子，点仅展示变化，不能充当独立道路安全试验。
 
-Single-axis quantitative comparisons, Python / Matplotlib. White, 156 mm wide, editable PDF and SVG, sans-serif type at least 7 pt, PNG for preview. Numerical provenance is the adjacent results tree, no photographic source material or synthetic observations. The plotting script checks counts and the rounded effect before rendering.
+Matplotlib 单轴白底图，宽 156 毫米，提供 PDF、SVG 与 PNG。来源为本库结果表，脚本先检查计数与舍入效应，不用摄影素材。
